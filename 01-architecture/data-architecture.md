@@ -748,8 +748,8 @@ Redis logical databases are no longer used for isolation. Every tier runs with `
 
 | Tier | Eviction / Persistence | Consumers | ACL users (key pattern) |
 |---|---|---|---|
-| `redis-cache` | `allkeys-lru`, no persistence | `catalog`, `pricing`, `gateway` (SmartCache, aggregation) | `catalog` (`~catalog:*`), `pricing` (`~pricing:*`), `gateway-cache` (`~gateway:*`) |
-| `redis-state` | `noeviction`, AOF `everysec` | `auth`, `user`, `customer`, `warehouse`, `gateway` (JWT blacklist, rate limiter), Dapr `statestore` | `auth`, `user`, `customer`, `warehouse`, `gateway-state` (`~<service>:*`), `dapr-state` (`~*`) |
+| `redis-cache` | `allkeys-lru`, no persistence | `catalog`, `pricing`, `gateway` (SmartCache, aggregation), `search`, `analytics`, `location`, `promotion`, `shipping`, `review` | one ACL user per service (`~<service>:*`), `gateway-cache` (`~gateway:*`) |
+| `redis-state` | `noeviction`, AOF `everysec` | `auth`, `user`, `customer`, `warehouse`, `order`, `payment`, `checkout`, `fulfillment`, `return`, `common-operations`, `loyalty-rewards`, `notification`, `gateway` (JWT blacklist, rate limiter), Dapr `statestore` | one ACL user per service (`~<service>:*`), `gateway-state` (`~gateway:*`), `dapr-state` (`~*`) |
 | `redis-pubsub` | `noeviction`, AOF `everysec` | Dapr `pubsub-redis` Streams (events and `dlq.<service>.<topic>`) | `dapr-pubsub` (`~*`, `+@stream`) |
 
 **Rules**
