@@ -1,12 +1,12 @@
 # 📦 Catalog Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2026-12-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8015/9015
 
 **Service Name**: Catalog Service  
-**Version**: v1.5.1  
+**Version**: v1.6.0  
 **Review Status**: ✅ COMPLETED - Production Ready  
 **Production Ready**: 100%  
 **Code Review Date**: 2026-03-05  
@@ -800,7 +800,7 @@ module gitlab.com/ta-microservices/catalog
 go 1.27.4
 
 require (
-    gitlab.com/ta-microservices/common v1.37.1
+    gitlab.com/ta-microservices/common v1.39.0
     github.com/go-kratos/kratos/v2 v2.9.2
     github.com/redis/go-redis/v9 v9.16.0
     gorm.io/gorm v1.31.1

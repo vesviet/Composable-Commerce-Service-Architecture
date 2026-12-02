@@ -21,7 +21,7 @@ This workspace uses a two-layer agent skill setup: the portable **Global Enginee
 
 ## Layer 2: Workspace Microservices Skills (`.agent/`)
 
-- **Skills**: `23` (Go 1.27.4 / Kratos v2.9.2 / `common v1.37.1` / Dapr / GitOps)
+- **Skills**: `23` (Go 1.27.4 / Kratos v2.9.2 / `common v1.39.0` / Dapr / GitOps)
 - **Workflows**: `7` executable workflow docs ([`.agent/workflows/`](../.agent/workflows/))
 - **Rule Pack**: [`.agent/rules/microservices.md`](../.agent/rules/microservices.md)
 - **Environment Helper**: [`.agent/config/environment.sh`](../.agent/config/environment.sh)

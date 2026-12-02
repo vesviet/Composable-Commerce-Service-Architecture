@@ -21,8 +21,8 @@
 ✅ **Tất cả services đã sử dụng versioned imports** - không còn `replace` directives trong go.mod
 
 Các services hiện đang sử dụng semantic versioning cho dependencies:
-- `common`: `v1.37.1` (unified across all 21 Go services)
-- Service APIs: `v1.1.0` - `v1.6.1`
+- `common`: `v1.39.0` (unified across all 21 Go services)
+- Service APIs: `v1.2.0` - `v1.7.0`
 
 ---
 
@@ -32,7 +32,7 @@ Các services hiện đang sử dụng semantic versioning cho dependencies:
 
 | # | Service | Module | Current Version | Lý do |
 |---|---------|--------|-----------------|-------|
-| 0 | **common** | `gitlab.com/ta-microservices/common` | `v1.37.1` | Shared library — tất cả services đều depend |
+| 0 | **common** | `gitlab.com/ta-microservices/common` | `v1.39.0` | Shared library — tất cả services đều depend |
 
 ---
 

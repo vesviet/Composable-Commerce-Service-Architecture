@@ -619,7 +619,7 @@ module gitlab.com/ta-microservices/return
 go 1.27.4
 
 require (
-    gitlab.com/ta-microservices/common v1.37.1
+    gitlab.com/ta-microservices/common v1.39.0
     github.com/go-kratos/kratos/v2 v2.9.2
     github.com/redis/go-redis/v9 v9.16.0
     gorm.io/gorm v1.31.1
@@ -738,4 +738,4 @@ GET /api/v1/returns/health/workflow
 - Refactored validation functions to use Order Service client instead of local models
 - Added `OrderService`, `CatalogPolicyClient`, `PaymentService`, `WarehouseService`, and `ShippingService` production integrations (10 Proto RPCs + HTTP evidence endpoints)
 - Added `evidence_urls`, `rejected_by`, per-category `return_window_days` check, and Transactional Outbox event publishing
-- **Last Updated**: 2026-11-25 (`go 1.27.4`, `Kratos v2.9.2`, `common v1.37.1`)
+- **Last Updated**: 2026-12-02 (`go 1.27.4`, `Kratos v2.9.2`, `common v1.39.0`)

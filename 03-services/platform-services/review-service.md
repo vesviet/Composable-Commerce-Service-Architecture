@@ -9,7 +9,7 @@
 **Version**: v1.4.1
 **Review Status**: ✅ Production Ready (Outbox + Idempotency + DLQ)  
 **Production Ready**: 98%  
-**Common Package**: v1.37.1  
+**Common Package**: v1.39.0  
 
 ---
 
@@ -573,7 +573,7 @@ reviews:
 - **P1 Fixed**: OpenTelemetry tracing spans added to all key biz operations
 - **P1 Fixed**: Outbox status case mismatch standardized to lowercase
 - **P2 Fixed**: Duplicate import, division-by-zero guard, default pageSize
-- **Dependencies**: Updated to `common@v1.37.1` (and cross-service gRPC clients)
+- **Dependencies**: Updated to `common@v1.39.0` (and cross-service gRPC clients)
 - **Linting**: ✅ golangci-lint 0 warnings
 - **Wire**: ✅ Regenerated for both review and worker binaries
 - **Replace Directives**: ✅ None

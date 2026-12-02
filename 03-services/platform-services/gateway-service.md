@@ -446,8 +446,11 @@ docker build -t gateway-service .
 
 ## 📈 Recent Updates
 
+### v1.3.0 (2026-12-02)
+- ✅ Upgraded to `common v1.39.0`, split cache (`GATEWAY_CACHE_REDIS_*`) and state (`GATEWAY_STATE_REDIS_*`) Redis ACL clients with `gateway:` prefix, probed `/grpc.health.v1.Health/Check` directly, added `catalog.product.updated`/`deleted` cache invalidation consumers, and standardized DLQ topics to `dlq.gateway.<topic>`.
+
 ### v1.2.1 (2026-11-25)
-- ✅ Unified on **Go 1.27.4**, `common v1.37.1`; added `/api/v1/returns/evidence` `50MB` allowlist in `max_body_size.go` and `deadLetterTopic` on gateway cache invalidation consumer.
+- ✅ Added `/api/v1/returns/evidence` `50MB` allowlist in `max_body_size.go` and `deadLetterTopic` on gateway cache invalidation consumer.
 
 ### v1.2.0 (2026-11-23)
 - ✅ Upgraded to **Go 1.27.4**, `common v1.37.0`, and cascaded all 20 internal `ta-microservices/*` modules (including `analytics` admin dashboard stats protobufs).
@@ -493,7 +496,7 @@ docker build -t gateway-service .
 ---
 
 **Service Status**: 🟢 Production Ready
-**Last Code Review**: 2026-11-23
+**Last Code Review**: 2026-12-02
 **Critical Issues (P0)**: 0
 **High Issues (P1)**: 0
 **Build**: ✅ golangci-lint 0 warnings, go build passes

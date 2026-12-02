@@ -77,7 +77,7 @@ analytics/
 - **gRPC API**: `:9019` — Analytics query API (dashboard, revenue, order, product, customer)
 - **Database**: PostgreSQL (`analytics_db`)
 - **Cache**: Redis for metrics caching and cache invalidation
-- **Dependencies**: `common@v1.37.1`
+- **Dependencies**: `common@v1.39.0`
 
 ---
 
@@ -240,6 +240,6 @@ data:
 
 ---
 
-**Service Status**: Production Ready (85%)  
+**Service Status**: Production Ready (v1.5.0 · Real SQL Data Quality + migration `015`, A/B SRM gate, Redis ACL `analytics:` · Updated 2026-12-02)  
 **Critical Path**: Event ingestion pipeline and daily aggregation  
 **Performance Target**: <100ms dashboard queries (with cache), <5s daily aggregation  

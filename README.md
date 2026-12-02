@@ -143,7 +143,7 @@ graph TD
 | **API** | gRPC (internal) + REST via gRPC-Gateway (external) |
 | **Deploy** | Docker · Kubernetes (k3d) · ArgoCD (GitOps) |
 | **Observability** | Prometheus · Grafana · OpenTelemetry (OTLP / Jaeger) |
-| **Shared Library** | `common` v1.37.1 — outbox, idempotency, health, config, server, JWT key rotation, circuit breaker (legacy Gin removed) |
+| **Shared Library** | `common` v1.39.0 — outbox, idempotency, health, config, Redis ACL/TLS/`utils/rediskey`, PgBouncer `PreferSimpleProtocol`, JWT key rotation, circuit breaker |
 
 ---
 

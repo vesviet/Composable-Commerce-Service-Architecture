@@ -218,7 +218,7 @@ sequenceDiagram
 | **Deploy** | Docker · Kubernetes (k3d) · ArgoCD (GitOps) |
 | **Observability** | Prometheus · Grafana · OpenTelemetry (OTLP / Jaeger) |
 | **Service Discovery** | Consul |
-| **Shared Library** | `common` v1.37.1 — outbox, idempotency, health, config, gRPC factories |
+| **Shared Library** | `common` v1.39.0 — outbox, idempotency, health, config, gRPC factories |
 
 ### Architecture Layers
 

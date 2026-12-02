@@ -324,7 +324,7 @@ All services use Kubernetes internal DNS for discovery:
 ### Go Module Dependencies (go.mod)
 
 ```
-gitlab.com/ta-microservices/common     v1.37.1
+gitlab.com/ta-microservices/common     v1.39.0
 gitlab.com/ta-microservices/catalog    v1.3.3
 gitlab.com/ta-microservices/customer   v1.2.2
 gitlab.com/ta-microservices/order      v1.1.5
