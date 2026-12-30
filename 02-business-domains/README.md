@@ -49,6 +49,15 @@ Shared infrastructure, system operations, and data analytics
 - **[Audit Logs & Common Ops](platform-operations/audit-logs-management.md)** - System audit trails and shared tasks
 - **[Notification Management](platform-operations/notification-management.md)** - Multi-channel messaging
 
+### **🏢 B2B Commerce Analysis**
+Operating model comparisons and business analysis (BA) supporting B2B expansion
+- **[B2B Analysis Hub](b2b/README.md)** - As-Is baseline, master decision matrix, phased roadmap, and assumption register
+- **[01. Operating Models Comparison](b2b/01-operating-models-comparison.md)** - Hybrid B2C+B2B (1P), B2B Direct (1P), and Multi-Seller B2B Marketplace (3P)
+- **[02. Industry & Selling Units](b2b/02-industry-and-selling-units.md)** - Verticals, UOM conversion, MOQ/Step Qty, Lot/Expiry, and stock isolation
+- **[03. Pricing & Negotiation (MVP)](b2b/03-pricing-and-negotiation-mvp.md)** - Tiered/volume pricing, contract price books, RFQ/Quote-to-Order, and pricing waterfall
+- **[04. Payment, Credit & e-Invoice](b2b/04-payment-credit-and-einvoice.md)** - Payment terms, Net Terms/AR ledger, and Vietnam VAT e-Invoice options
+- **[05. Buyer Procurement Workflow](b2b/05-buyer-procurement-workflow.md)** - Buyer segments, RBAC matrix, approval workflows, and bulk ordering
+
 ---
 
 ## 🎯 **Domain-Driven Design Principles**
@@ -115,6 +124,7 @@ Each domain represents a bounded context with:
 - **Content**: 3 content management processes documented
 - **Post-Purchase**: 2 post-purchase workflows documented (Returns/Refunds, Loyalty & Rewards)
 - **Platform & Operations**: 3 operational workflows documented (Analytics, Audit Logs, Notifications)
+- **B2B Commerce Analysis**: 1 hub + 5 comparative BA decision documents (`b2b/`)
 
 ### **Maturity**
 - **Well-Defined Boundaries**: ✅ Clear domain separation
