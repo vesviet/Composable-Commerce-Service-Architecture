@@ -30,8 +30,8 @@ The current platform consists of **23 deployable services** (**21 Go microservic
 - **Conceptual Flow Sketches**: [Seller & Merchant Flow](../../05-workflows/operational-flows/seller-merchant.md) §10 outlines initial B2B/Wholesale ideas (B2B buyer registration, tiered pricing, quote requests, Net 30).
 
 ### 3 Blocking Prerequisites to Resolve Before B2B Launch
-1. **Tax Context Defect (`P1` — Verify Checkout Path)**: `order/internal/biz/checkout/` no longer exists, and `order/internal/biz/order_edit/order_edit.go:706` currently passes `nil` for `customerGroupID` (see [Tax Calculation](../commerce/tax-calculation.md)). Group-based B2B VAT and tax-exempt calculations still require verifying end-to-end propagation of `customer_group_id` and `product_categories`.
-2. **2FA Security Gap (`Resolved in Code`)**: `customer/internal/biz/customer/two_factor.go:176-207` now validates TOTP codes via `validateTOTPCode` with positive and negative unit tests (`two_factor_test.go`). Refresh the stale note in [Customer Management](../customer/customer-management.md).
+1. **Tax Context Propagation (`Resolved in Code`)**: `customer` (`GetCustomerGroups` in `customer/internal/service/segment.go`), `checkout` (`internal/biz/checkout/`), and `order` (`order/internal/biz/order_edit/order_edit.go`) resolve and propagate `customer_group_id` via `GetCustomerGroupID` for group-based B2B VAT and tax-exempt calculations (see [Tax Calculation](../commerce/tax-calculation.md)).
+2. **2FA Security Gap (`Resolved in Code`)**: `customer/internal/biz/customer/two_factor.go:176-207` validates TOTP codes via `validateTOTPCode` with backup codes and unit tests (`two_factor_test.go`). See [Customer Management](../customer/customer-management.md).
 3. **Seller Flow Maturity (Deferred with 3P Marketplace)**: Per [Seller / Merchant Review](../../10-appendix/checklists/workflow/seller-merchant-review.md), seller flows `12.1–12.3` are *Partial*, commission is hardcoded at 10% (`P2-59`), automated seller scoring (`P2-76`) is deferred, and `12.4 B2B / Wholesale` is **Not Implemented** (`P2-5`). Because **D1** selects **1P Hybrid**, 3P seller gaps do not block Phase 1 B2B MVP.
 
 ---
@@ -60,7 +60,7 @@ The current platform consists of **23 deployable services** (**21 Go microservic
 
 | Phase | Core Scope | Business Validation Goal |
 | :--- | :--- | :--- |
-| **Phase 1 — MVP (B2B Wholesale)** | Fix `P0` prerequisites (2FA + Tax context) · Basic `company` (KYB/tax ID, Admin + Buyer) · Login-to-see-price, MOQ, Step Qty, single-level UOM · Tiered/Volume Pricing + tier price lists · Quick Order (SKU/CSV), PO Number · VietQR/Bank Transfer + tax info capture for invoicing | Process first real wholesale orders, issue compliant VAT invoices, and protect margins and retail inventory. |
+| **Phase 1 — MVP (B2B Wholesale)** | ~~2FA + Tax context~~ *(resolved in code)* · Basic `company` (KYB/tax ID, Admin + Buyer) · Login-to-see-price, MOQ, Step Qty, single-level UOM · Tiered/Volume Pricing + tier price lists · Quick Order (SKU/CSV), PO Number · VietQR/Bank Transfer + tax info capture for invoicing | Process first real wholesale orders, issue compliant VAT invoices, and protect margins and retail inventory. |
 | **Phase 2 — Enterprise Procurement & Credit** | `quote` (full RFQ negotiation + Sales Rep impersonation) · Threshold-based Approval Workflow · `billing-credit` (Net 15/30/60, AR Ledger, Credit Hold, Dunning, Partial Payments) · Automated VAT e-Invoice API & Credit Notes | Retain mid-market/enterprise buyers, reduce quote turnaround time, and control DSO. |
 | **Phase 3 — Complex Logistics & Ecosystem** | Multi-address / Split Shipments, LTL/Freight/Self-pickup, digital POD · Framework contracts & period-end rebates · Standing orders / ERP PunchOut (cXML/OCI) · *(Optional)* Multi-seller B2B Marketplace expansion | Optimize multi-site fulfillment and scale GMV through partner ecosystems. |
 

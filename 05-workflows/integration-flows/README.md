@@ -287,11 +287,11 @@ graph TB
 
 ### **Near-Term Enhancements (Q1 2026)**
 
-**🔄 In Development:**
-- **Advanced Event Analytics**: Machine learning-based event pattern analysis
-- **Intelligent Caching**: AI-powered cache optimization
-- **Enhanced Circuit Breakers**: Predictive failure detection
-- **Search Personalization**: AI-powered personalized search results
+**🚧 Future / Planned (Not Implemented):**
+- **Advanced Event Analytics (Future / Planned)**: Machine learning-based event pattern analysis
+- **Intelligent Caching (Future / Planned)**: Adaptive/automated cache optimization
+- **Enhanced Circuit Breakers (Future / Planned)**: Predictive failure detection
+- **Search Personalization (Future / Planned)**: Personalized search ranking
 
 ### **Future Roadmap (Q2-Q4 2026)**
 

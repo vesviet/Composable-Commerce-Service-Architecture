@@ -116,29 +116,31 @@ This section contains comprehensive documentation for security operations across
 
 ### **🏢 Regulatory Compliance**
 
+> **Note:** The sections below describe **target security control designs and internal guidelines**. Formal external audits and certifications (PCI DSS QSA, SOC 2 Type II, ISO 27001) have **NOT** been performed.
+
 #### **PCI DSS (Payment Card Industry)**
 - **Scope**: Payment processing services
 - **Requirements**: Secure cardholder data handling
 - **Implementation**: Tokenization, encryption, access controls
-- **Validation**: Quarterly vulnerability scans, annual audit
+- **Validation (Target/Planned)**: Periodic vulnerability scans and external QSA assessment before certification
 
 #### **GDPR (General Data Protection Regulation)**
 - **Scope**: Personal data of EU citizens
 - **Requirements**: Data protection, consent, breach notification
 - **Implementation**: Data minimization, encryption, consent management
-- **Validation**: Privacy impact assessments, documentation
+- **Validation (Target/Planned)**: Privacy impact assessments, documentation
 
 #### **SOC 2 (Service Organization Control)**
 - **Scope**: Security, availability, processing integrity
 - **Requirements**: Security controls and procedures
 - **Implementation**: Security framework, monitoring, documentation
-- **Validation**: Annual SOC 2 Type II audit
+- **Validation (Target/Planned)**: Planned SOC 2 Type II readiness assessment and external audit
 
 #### **ISO 27001 (Information Security Management)**
 - **Scope**: Comprehensive information security management
 - **Requirements**: ISMS implementation and maintenance
 - **Implementation**: Risk management, security controls, continuous improvement
-- **Validation**: Annual certification audit
+- **Validation (Target/Planned)**: Planned ISMS readiness review and certification audit
 
 ### **📋 Compliance Framework**
 
@@ -338,10 +340,10 @@ kubectl get prometheusrules -n monitoring
 - **Architecture**: #platform-architecture (for security design)
 
 ### **Incident Response**
-- **Security Incident**: security@company.com
-- **Urgent Security**: +1-xxx-xxx-xxxx (24/7 hotline)
-- **Bug Bounty**: security-bounty@company.com
-- **Vulnerability Report**: vulnerability@company.com
+- **Security Incident**: Open a confidential GitLab Security Issue (label `security`, confidential flag enabled) and escalate in `#security-incidents`
+- **Urgent Security**: Escalate directly to the internal Security Team on-call rotation via `#security-incidents`
+- **Bug Bounty / External Disclosure**: Coordinate through the internal Security Team channel (`#security`) and repository security policy
+- **Vulnerability Report**: File a confidential GitLab Security Issue with reproduction steps and affected service/component
 
 ---
 

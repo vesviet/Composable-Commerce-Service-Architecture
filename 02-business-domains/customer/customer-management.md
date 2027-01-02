@@ -66,11 +66,11 @@ This document describes the flows for customer registration, authentication, and
 
 ## Identified Issues & Gaps
 
-### P0 - Security: Incomplete 2FA Implementation (CRITICAL)
+### P0 - Security: Incomplete 2FA Implementation
+**Status**: ✅ RESOLVED
 
--   **Description**: The `customer` service has logic for enabling/disabling 2FA and generating secrets. However, the core verification function (`Verify2FACode`) is a placeholder that always returns `true`.
--   **Impact**: If 2FA is enabled for an account, it provides no actual security, giving a false sense of protection. This is a critical security vulnerability for production.
--   **Recommendation**: Implement proper TOTP (Time-based One-Time Password) validation using a standard library (e.g., `pquerna/otp`). This verification must be integrated into the `Login` flow before production release.
+-   **Description**: Previously, `Verify2FACode` in the `customer` service was a placeholder returning `true`.
+-   **Solution**: Implemented TOTP validation via `validateTOTPCode` (accepting the base32-encoded secret) and one-time backup code generation in `customer/internal/biz/customer/two_factor.go`, covered by unit tests in `two_factor_test.go`.
 
 ### P2 - Event Reliability: Missing Transactional Outbox
 **Status**: ✅ RESOLVED

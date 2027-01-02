@@ -144,7 +144,6 @@ Shared packages used across services (`gitlab.com/ta-microservices/common`):
 | `common/middleware` | Auth, logging, recovery, tracing middleware | ✅ All services |
 | `common/observability` | Health checks, Prometheus, OpenTelemetry | ✅ All services |
 | `common/security` | JWT, RBAC, permission helpers | ✅ All services |
-| `common/services` | Shared service clients & domain adapters | ✅ Available |
 | `common/validation` | Request validation utilities | ✅ All services |
 | `common/worker` | Base worker infrastructure for background tasks | ✅ All workers |
 | `common/data` | Transaction context helpers | ✅ All services |

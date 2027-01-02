@@ -227,7 +227,7 @@ graph TB
 **Warehouse Automation:**
 - **Barcode Scanning**: Mandatory scanning for all inventory movements
 - **Automated Sorting**: Conveyor systems for efficient order processing
-- **Pick Path Optimization**: AI-powered route optimization for pickers
+- **Pick Path Optimization**: Rule- and zone-based pick path optimization for pickers
 - **Quality Control Systems**: Automated weight verification and photo documentation
 
 **System Integration:**
@@ -312,11 +312,11 @@ graph TB
 
 ### **Near-Term Enhancements (Q1 2026)**
 
-**🔄 In Development:**
-- **Advanced Warehouse Automation (Future)**: Automated picking and packing evaluation
-- **AI-Powered Demand Forecasting**: Machine learning demand prediction
-- **Predictive Quality Control**: AI-based quality issue prediction
-- **Advanced Analytics**: Real-time operational optimization recommendations
+**🚧 Future / Planned (Not Implemented):**
+- **Advanced Warehouse Automation (Future / Planned)**: Automated picking and packing evaluation
+- **Demand Forecasting (Future / Planned)**: Machine learning demand prediction
+- **Predictive Quality Control (Future / Planned)**: Automated quality issue prediction
+- **Advanced Analytics (Future / Planned)**: Real-time operational optimization recommendations
 
 ### **Future Roadmap (Q2-Q4 2026)**
 

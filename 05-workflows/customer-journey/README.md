@@ -144,7 +144,7 @@ graph TB
 
 **Discovery Personalization:**
 - **Search Results**: Personalized based on browsing history
-- **Product Recommendations**: AI-powered suggestions
+- **Product Recommendations**: Rule- and behavior-based suggestions *(ML personalization: Future / Not Implemented)*
 - **Price Optimization**: Dynamic pricing based on customer segment
 - **Content Localization**: Vietnamese language and cultural preferences
 
@@ -224,7 +224,7 @@ graph TB
 ### **Near-Term Enhancements (Q1 2026)**
 
 **🔄 In Development:**
-- **Advanced Personalization**: AI-powered product recommendations
+- **Advanced Personalization (Future / Not Implemented)**: Behavior- and ML-based product recommendations
 - **Social Login**: Facebook, Google, Apple ID integration
 - **Mobile App**: Native iOS and Android applications
 - **Live Chat Support**: Real-time customer support

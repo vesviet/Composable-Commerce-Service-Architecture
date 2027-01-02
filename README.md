@@ -155,20 +155,23 @@ graph TD
 
 ## 🚀 Getting Started
 
+See [local-k8s/README.md](../local-k8s/README.md) for the Docker Desktop Kubernetes local stack setup (PostgreSQL 16, PgBouncer, 3-Tier Redis 7.4.1 with ACLs, Consul, Dapr, and core services).
+
 ```bash
-# Prerequisites: Go 1.27.4+, Docker, PostgreSQL 15+, Redis 7+, kubectl
+# Prerequisites (WSL2 Ubuntu): Go 1.27.4+, Docker Desktop with Kubernetes enabled, kubectl
 
-# 1. Clone & start infrastructure
-docker-compose up -d postgres redis consul
+# 1. Switch kubectl context to local cluster
+kubectl config use-context docker-desktop
 
-# 2. Start services
-tilt up
+# 2. Build local images & start the stack
+bash /mnt/d/microservices/local-k8s/scripts/build-images.sh
+bash /mnt/d/microservices/local-k8s/scripts/up.sh
 
-# 3. Access
+# 3. Check cluster status & endpoints
+bash /mnt/d/microservices/local-k8s/scripts/status.sh
 #   Customer site:   http://localhost:3000
 #   Admin dashboard: http://localhost:3001
-#   API Gateway:     http://localhost:8000
-#   Monitoring:      http://localhost:10350
+#   API Gateway:     http://localhost:8080 (local-k8s) / http://localhost:80 (ingress)
 ```
 
 ```bash
