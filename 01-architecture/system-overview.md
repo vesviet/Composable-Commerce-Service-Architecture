@@ -215,10 +215,10 @@ sequenceDiagram
 | **Search** | Elasticsearch 8.11+ |
 | **Messaging** | Dapr PubSub (Redis Streams) + Transactional Outbox |
 | **API** | gRPC (internal) + REST via gRPC-Gateway (external) |
-| **Deploy** | Docker · Kubernetes (`local-k8s` on `docker-desktop`: 14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler) · ArgoCD (GitOps) |
+| **Deploy** | Docker · Kubernetes (`local-k8s` on `docker-desktop`: `68/68` pods Ready, `21` Go services + MinIO + Elasticsearch 8.17.2, `81` Dapr subscriptions, `~9.4 GiB / 59%` RAM, `0` OOMKills) · ArgoCD (GitOps) |
 | **Observability** | Prometheus · Grafana · OpenTelemetry (OTLP / Jaeger) |
 | **Service Discovery** | Consul |
-| **Shared Library** | `common` v1.41.0 (`middleware/gateway_signature.go`, S3 `UploadPresigner`, single-canary circuit breaker `MaxRequests: 1`, outbox, idempotency, health, config, gRPC factories) |
+| **Shared Library** | `common` v1.41.0 (21/21 Go services aligned; `middleware/gateway_signature.go`, S3 `UploadPresigner`, single-canary circuit breaker `MaxRequests: 1`; upcoming: HTTPS `geoip` + CGNAT `100.64.0.0/10`, `HS256` `WithValidMethods`, `sanitizeColumnName` on `searchFields`) |
 
 ### Architecture Layers
 

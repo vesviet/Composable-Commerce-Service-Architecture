@@ -69,13 +69,17 @@ DLQ: Failed events → /events/dlq → dead_letter_queue table ✅ Fixed
 | Payment Confirmed | `payments.payment.confirmed` | `/events/orders` | `dlq.analytics.payments.payment.confirmed` |
 | Shipment Status Changed | `shipping.shipment.status_changed` | `/events/orders` | `dlq.analytics.shipping.shipment.status_changed` |
 | Page View Events | `analytics.page_view` | `/events/page-views` | `dlq.analytics.page_view` |
+| Product Events | `catalog.product.{created,updated,deleted}` | `/events/products` | `dlq.analytics.catalog.product.*` |
+| Customer Events | `customer.{created,updated}` | `/events/customers` | `dlq.analytics.customer.*` |
 
-All subscriptions use `pubsub-redis` with `maxRetryCount: 3`.
+All subscriptions use `pubsub-redis` with `maxRetryCount: 3`. All Go services align on `common@v1.41.0`.
 
 > [!NOTE]
-> DLQ topics are now consumed by `HandleDLQEvents` handler (via `subscription-dlq.yaml`) and persisted to the `dead_letter_queue` table for manual review. ✅ Fixed
+> DLQ topics are consumed by `HandleDLQEvents` (via `subscription-dlq.yaml`) and persisted to `dead_letter_queue`. `dlq_auto_resolver.go` requires a real `DLQEventReplayer` (`WithDLQReplayer`, wired to `EventProcessor` in `dlq_auto_resolve_cron.go`) and never marks `"auto-retried"` when replay fails or is nil — it reverts status to `"pending"` and records `last_attempt_error`.
 
-**Event Schema Validation**: JSON Schema validation via `common/events.JSONSchemaValidator` with embedded schemas in `internal/schema/`. ✅ Validation is now **fail-closed** — invalid events are rejected and routed to DLQ (Fix 10). Schema version (`v1` fallback) is extracted and stored in metadata (Fix 9).
+**Event Schema & Contracts**: JSON Schema validation via `common/events.JSONSchemaValidator` with embedded schemas in `internal/schema/` (`schema_version` supported across order, product, customer, and page view schemas; `order_event.json` supports `orders.order.status_changed` without `items`/`total_amount`). Formal **ODCS v3.2.0** contract lives at `analytics/contracts/order-events.odcs.yaml`.
+
+**Timezone & Experiment Integrity**: Partitioning, retention, and reconciliation use `Asia/Ho_Chi_Minh` (`internal/pkg/tz/tz.go`, UTC+7 fallback) via corrective migration `016_corrective_schema_and_functions.sql` (`analytics_events_default` partition, CTE `NTILE(5)` RFM quintiles with VND thresholds). `GetABExperimentResults` runs `EvaluateABExperimentSRM` and exposes `CheckExperimentSRM` with actor deduplication.
 
 ## API Contract
 
@@ -99,6 +103,7 @@ All subscriptions use `pubsub-redis` with `maxRetryCount: 3`.
 - `GET /api/v1/analytics/customers/summary`
 - `GET /api/v1/analytics/inventory`
 - `GET /api/v1/analytics/realtime`
+- `POST /api/v1/analytics/events` — Public/guest-allowed storefront ingest route mounted directly on the `analytics` HTTP mux ahead of gRPC-Gateway (max body `1MB`, masks IP & hashes User-Agent). Accepts `event_type` in `page_view`, `product_view`, `add_to_cart`, `purchase` (normalizes `page_viewed`, `product_viewed`, `product_added_to_cart`). Returns `202 Accepted` (`{"status":"accepted"|"duplicate","event_id":"...","event_type":"..."}`), `400` on invalid payload/missing `product_id` or `order_id`/negative amounts, `405` on non-POST, `413` above `1MB`.
 
 ## Data Model
 

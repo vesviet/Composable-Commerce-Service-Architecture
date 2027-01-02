@@ -34,9 +34,21 @@ The Loyalty Rewards Service manages customer loyalty programs for the microservi
 ### gRPC Services
 - **Service**: `api.loyalty.v1.LoyaltyService`
 - **Proto location**: `loyalty-rewards/api/loyalty/v1/` (22 Proto RPCs across core + sub-services)
-- **Consumed review events**:
-  - `review.approved` (DLQ: `dlq.review.approved`) — awards flat bonuses (`+50` verified review, `+25` photo bonus, capped at `5/month` per customer)
-  - `review.rejected` (DLQ: `dlq.review.rejected`) — invokes `RevokePointsBySource` to claw back previously awarded review points
+- **Consumed events** (all DLQs follow `dlq.loyalty-rewards.<topic>`):
+  - `customer.created` / `customer.deleted` (DLQ: `dlq.loyalty-rewards.customer.created`, `dlq.loyalty-rewards.customer.deleted`)
+  - `orders.order.status_changed` (DLQ: `dlq.loyalty-rewards.orders.order.status_changed`) — earns `floor(net_subtotal / 1,000 VND)`
+  - `orders.return.completed` (DLQ: `dlq.loyalty-rewards.orders.return.completed`) — proportional tier-multiplier clawback across partial returns
+  - `checkout.failed` (DLQ: `dlq.loyalty-rewards.checkout.failed`) — idempotently restores reserved/redeemed points via `RestorePoints`
+  - `review.approved` (DLQ: `dlq.loyalty-rewards.review.approved`) — awards flat bonuses (`+50` verified review, `+25` photo bonus, capped at `5/month` per customer)
+  - `review.rejected` (DLQ: `dlq.loyalty-rewards.review.rejected`) — invokes `RevokePointsBySource` to claw back previously awarded review points
+
+### Locked Loyalty Policy (VND)
+- **Earn Rate**: `1 pt / 1,000 VND` of `net_subtotal` (prefers metadata `net_subtotal` / `subtotal - discount`, else `TotalAmount - shipping - tax`); records `net_subtotal`, `base_points`, `tier_name`, `tier_multiplier`, `campaign_multiplier`, and `awarded_points`.
+- **Clawback on Partial Returns**: Proportional to the original earn tier multiplier with a cumulative cap across partial returns (accepts `return_request_id` and `return_id`). If balance is insufficient, balance is atomically clamped to `0`, the shortfall is recorded in `loyalty_point_debts`, and the event is ACKed without an infinite NACK loop.
+- **Expiry**: `24 months` (`PointsExpiryMonths = 24`).
+- **Tier Qualification**: `12-month` rolling earned points window (`TierRollingWindowMonths = 12`, `EvaluateTier`).
+- **Compensation**: `checkout.failed` consumer calls `RestorePoints` idempotently.
+- **Storefront Flag**: Gated behind `NEXT_PUBLIC_ENABLE_LOYALTY` in `frontend`.
 - **Key methods**:
   - `Health(Empty) → HealthResponse` - Service health check
   - `GetAnalytics(GetAnalyticsRequest) → GetAnalyticsResponse` - Cross-domain analytics
@@ -63,6 +75,7 @@ The Loyalty Rewards Service manages customer loyalty programs for the microservi
 - **loyalty_referrals**: Referral relationships and completion tracking
 - **loyalty_campaigns**: Promotional campaigns with earning rules
 - **loyalty_redemptions**: Reward redemption history
+- **loyalty_point_debts**: Audit table for clawback shortfalls (`20270102000001_create_loyalty_point_debts_table.sql`; `TIMESTAMPTZ`, unique `return_id`, positive shortfall check, status `open`/`recovered`/`written_off`)
 
 ### Key Entities
 - **LoyaltyAccount**: Core entity linking customer to loyalty program
@@ -81,6 +94,7 @@ The Loyalty Rewards Service manages customer loyalty programs for the microservi
 | `SERVICE_PORT` | No | `9014` | gRPC service port |
 | `HTTP_PORT` | No | `8014` | HTTP service port |
 | `LOG_LEVEL` | No | `info` | Logging level |
+| `GATEWAY_HMAC_SECRET` | Optional | - | Enables `GatewaySignatureMiddleware` (`common@v1.41.0`; skips `/health*`, `/metrics`, `/docs/`) |
 
 ### Config Files
 - **Location**: `loyalty-rewards/configs/`

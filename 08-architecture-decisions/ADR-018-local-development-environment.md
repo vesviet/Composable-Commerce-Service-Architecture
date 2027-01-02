@@ -22,24 +22,27 @@ We evaluated several local development approaches:
 
 ## Decision
 
-We use a self-contained **Docker Desktop Kubernetes (`local-k8s/`)** deployment for local development of the **Slice 3** stack (replacing the earlier Docker Compose + Tilt workflow), strictly isolated from `gitops/`, `homelab-k3s`, and `k3d-microservices`.
+We use a self-contained **Docker Desktop Kubernetes (`local-k8s/`)** deployment for local development of the full platform stack (replacing the earlier Docker Compose + Tilt workflow), strictly isolated from `gitops/`, `homelab-k3s`, and `k3d-microservices`.
 
 ### Development Architecture:
-1. **Docker Desktop Kubernetes (`--context docker-desktop`)**: Local cluster with **`14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler + metrics-server`**, memory limits right-sized to **`13,140 Mi` (`82.7%` of `15,894 Mi`)**.
-2. **Database & Pooling**: PostgreSQL 16 (12 service DBs) + PgBouncer (`default_pool_size=8`, `min_pool_size=2`, `max_db_connections=120`).
-3. **3-Tier Redis 7.4.1**: `redis-cache`, `redis-state`, `redis-pubsub` (DB `0` only, per-service ACLs).
-4. **Service Discovery & PubSub**: Consul dev agent + Dapr control plane (**3× HA scheduler**, bounded CPU/memory limits).
-5. **Local Scripts**: `up.sh`, `down.sh`, `status.sh`, `verify.sh --read-only`, `sync-gateway-configmap.sh`, `generate-secrets.sh`, `e2e-seed-test.sh`, and `port-forward.sh`.
-6. **Version Control**: `local-k8s/` uses local `git init` (uncommitted); static credentials are externalized via `.env.local.example` and `generate-secrets.sh`.
+1. **Docker Desktop Kubernetes (`--context docker-desktop`)**: Local cluster running **`68/68` pods Ready** (`21` Go microservices + `MinIO` + `Elasticsearch 8.17.2` + infrastructure + `3× HA` Dapr scheduler + `metrics-server`), steady node RSS **`9,417 Mi` (`~9.4 GiB`, `59%` of `~15.9 GiB`)**, `0` restarts, `0` `OOMKilling` events, and `8/8` `hostpath` PVCs `Bound`.
+2. **Database & Pooling**: PostgreSQL 16 (`max_connections=200`, 21 service DBs including `return_db`, `fulfillment_db`, `location_db`, `notification_db`, `review_db`, `loyalty_db`, `operations_db`, `analytics_db`, `search_db`) + PgBouncer (`default_pool_size=4`, `reserve_pool_size=1`, `min_pool_size=1`, `max_db_connections=160`).
+3. **3-Tier Redis 7.4.1**: `redis-cache` (ephemeral), `redis-state` (`1Gi` `hostpath` PVC, `strategy: Recreate`), `redis-pubsub` (`1Gi` `hostpath` PVC, `strategy: Recreate`) — DB `0` only, per-service ACLs.
+4. **Object Storage & Search**: `MinIO` (`cgr.dev/chainguard/minio:latest`, `1Gi` `hostpath` PVC, `operations-exports` bucket auto-created, `minio-credentials` `secretKeyRef`); single-node `Elasticsearch 8.17.2` (`ES_JAVA_OPTS="-Xms512m -Xmx512m"`, `xpack.security.enabled=false`, `2Gi` `hostpath` PVC, `6/6` primary shards). Option C fallback sets `ENABLE_ELASTICSEARCH=false` in `local-k8s/apps/search.yaml`.
+5. **Service Discovery & PubSub**: Consul dev agent + Dapr control plane (**3× HA scheduler**, bounded CPU/memory limits, 34 Dapr components across 21 namespaces, **81 Dapr subscriptions** using canonical `dlq.<svc>.<topic>` naming).
+6. **Local Scripts**: `up.sh`, `down.sh`, `status.sh`, `verify.sh --read-only`, `sync-gateway-configmap.sh`, `generate-secrets.sh`, `deploy-infra.sh`, `build-images.sh`, `check-fitness.sh`, `e2e-seed-test.sh`, and `port-forward.sh`.
+7. **Version Control**: `local-k8s/` uses local `git init` (uncommitted); static credentials are externalized via `.env.local.example` and `generate-secrets.sh`.
 
 ### Infrastructure Components:
 ```text
 infrastructure & dapr-system namespaces:
-- postgresql (PostgreSQL 16, 12 service DBs, hostpath PVC)
-- pgbouncer (connection pooling: default=8, min=2, max_db=120)
-- redis-cache / redis-state / redis-pubsub (Redis 7.4.1, DB 0 + ACLs)
+- postgresql (PostgreSQL 16, max_connections=200, hostpath PVC)
+- pgbouncer (default_pool_size=4, reserve_pool_size=1, min_pool_size=1, max_db_connections=160)
+- redis-cache / redis-state (1Gi PVC) / redis-pubsub (1Gi PVC) (Redis 7.4.1, DB 0 + ACLs)
+- minio (cgr.dev/chainguard/minio:latest, 1Gi PVC, operations-exports bucket)
+- elasticsearch (8.17.2, -Xms512m -Xmx512m, xpack.security.enabled=false, 2Gi PVC)
 - consul-agent (service discovery :8500)
-- dapr-system (3× HA dapr-scheduler-server, bounded limits)
+- dapr-system (3× HA dapr-scheduler-server, 81 dlq.<svc>.<topic> subscriptions)
 - metrics-server (--kubelet-insecure-tls)
 ```
 

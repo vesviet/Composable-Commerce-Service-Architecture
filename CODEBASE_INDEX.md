@@ -2,7 +2,7 @@
 
 > **Last Updated**: 2027-01-02 (synchronized with live repos, `common` versions, and `local-k8s` state)  
 > **Standard:** Shopify / Shopee / Lazada Architecture Patterns  
-> **Stack**: Go 1.27.4 (21/21 Go services + `common`) · Kratos v2.9.2 · `common` v1.40.0 baseline (12/21 on `v1.40.0`, 9/21 on `v1.39.0`; Wave 0/1 changes queued for `common@v1.40.1`) · OpenTelemetry · Next.js 16 · React 19 · PostgreSQL · Redis · Elasticsearch · Dapr · Kubernetes  
+> **Stack**: Go 1.27.4 (21/21 Go services + `common`) · Kratos v2.9.2 · `common` v1.41.0 (21/21 Go services aligned) · OpenTelemetry · Next.js 16 · React 19 · PostgreSQL · Redis · Elasticsearch · Dapr · Kubernetes  
 > **Maturity**: 21/21 Go services & 2 frontends 🟡 `Feature-Complete (Dev)` (no staging env yet; no QSA/security audit — see [SERVICE_INDEX.md](SERVICE_INDEX.md))
 
 This file is the canonical repository and codebase map. For per-service maturity, versions, and ports, use [SERVICE_INDEX.md](SERVICE_INDEX.md). For deployment state and GitOps health, use [`gitops/README.md`](../gitops/README.md) and the [GitOps review checklist](10-appendix/checklists/gitops/review_checklist.md). Note: all 20 DB-backed Go services (all except `gateway`) also include a `cmd/migrate/` Goose migration CLI.
@@ -11,9 +11,9 @@ This file is the canonical repository and codebase map. For per-service maturity
 
 ## 📊 Workspace Snapshot (29 Repositories)
 
-- **21 Go Services** (`100%` on Go `1.27.4`, Kratos `v2.9.2`, OpenTelemetry, `go-redis/v9`, `0` legacy Gin; `12/21` on `common v1.40.0`, `9/21` on `common v1.39.0`)
+- **21 Go Services** (`100%` on Go `1.27.4`, Kratos `v2.9.2`, `common v1.41.0`, OpenTelemetry, `go-redis/v9`, `0` legacy Gin)
 - **568 Proto RPCs** across 21 Go services · **347 forward Goose SQL migrations** (`367` total `.sql` files including `20` archived in `order/migrations/archived/`) across 20 DB-backed services
-- **1 Shared Go Library**: `common v1.40.0` baseline (`63` Go packages; Wave 0/1 additions queued for `v1.40.1`)
+- **1 Shared Go Library**: `common v1.41.0` (`63` Go packages; upcoming working-tree additions: HTTPS `geoip` + CGNAT `100.64.0.0/10`, `HS256` `WithValidMethods`, `sanitizeColumnName` on `searchFields`)
 - **2 Frontend Apps**: `frontend` (`v1.1.0` +9, Next.js 16 + React 19) · `admin` (`v1.0.0` +10, React 19 + Vite)
 - **5 Supporting Repos**: `gitops`, `gitlab-ci-templates`, `docs`, `microservices-agent-skills` (`v6.3.3` +3), `vesviet` (plus local `local-k8s/` deployment repo, uncommitted)
 
@@ -105,7 +105,7 @@ These form the backbone of the e-commerce transaction and user domains:
 - **`gateway`** — API Gateway (HTTP-only; Routing, Auth, Rate Limiting, Circuit Breaker, HMAC signing, OpenTelemetry tracing) (`v1.4.0` · 0 gRPC RPCs · 0 SQL tables)
   - API: HTTP main server (`cmd/gateway/`)
   - Worker: Background processing (`cmd/worker/`)
-- **`common`** — Shared Go Library `v1.40.0` baseline (`gitlab.com/ta-microservices/common`; Go 1.27.4, 63 Go packages, Redis ACL/TLS & `utils/rediskey`, PgBouncer `PreferSimpleProtocol`, gRPC health probe & Dapr retry, `middleware/gateway_signature.go`, `.golangci.yml` v2 standardized; 12/21 services on `v1.40.0`, 9/21 on `v1.39.0`; Wave 0/1 changes queued for `v1.40.1`)
+- **`common`** — Shared Go Library `v1.41.0` (`gitlab.com/ta-microservices/common`; Go 1.27.4, 21/21 Go services aligned, Redis ACL/TLS & `utils/rediskey`, PgBouncer `PreferSimpleProtocol`, gRPC health probe & Dapr retry, `middleware/gateway_signature.go`, S3 `UploadPresigner`, `.golangci.yml` v2 standardized; upcoming working-tree additions: HTTPS `geoip` + CGNAT `100.64.0.0/10`, `HS256` `WithValidMethods`, `sanitizeColumnName` on `searchFields`)
 - **`common-operations`** — Admin/Support Aggregation API (`v1.4.0` · 11 RPCs · 11 migrations)
   - API: HTTP/gRPC main server (`cmd/common-operations/`)
   - Worker: Background processing (`cmd/worker/`)
@@ -113,7 +113,7 @@ These form the backbone of the e-commerce transaction and user domains:
 - **`gitops`** — Kustomize, ArgoCD manifests, cluster config (`708f8601`: 3-tier Redis ACL manifests, NetworkPolicies, standardized DLQs, Go 1.27.4 overlays)
 - **`frontend`** — Customer Next.js 16 + Tailwind CSS Web Application (`v1.1.0`, MFA/OAuth2, notification preferences, wishlist alerts, checkout loyalty redemption, design system: [DESIGN.md](DESIGN.md) & [design-tokens-spec.json](design-tokens-spec.json))
 - **`admin`** — Backoffice React 19 + Vite + Ant Design Application (`v1.0.0`, MFA/OAuth2 & profile security, Search Merchandising console, aligned with [DESIGN.md](DESIGN.md))
-- **`local-k8s`** — Self-contained Docker Desktop Kubernetes Slice 3 stack (`14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler + metrics-server`, `13,140 Mi` / `82.7%` memory limits; local `git init`, uncommitted)
+- **`local-k8s`** — Self-contained Docker Desktop Kubernetes stack (`68/68` pods Ready: `21` Go services + `MinIO` + `Elasticsearch 8.17.2` `-Xms512m -Xmx512m`, `81` Dapr subscriptions with `dlq.<svc>.<topic>`, `~9.4 GiB / 59%` RAM, `0` OOMKills, Option C fallback `ENABLE_ELASTICSEARCH=false`; local `git init`, uncommitted)
 - **`docs`** — Platform documentation, ADRs, Design System ([DESIGN.md](DESIGN.md)), OpenAPI/event specs, workflows, and runbooks (`master` branch)
 - **`gitlab-ci-templates`** — Shared GitLab CI/CD pipeline templates (`lint-test` on `golang:1.27.4` with `go mod verify`, `golangci-lint`, `go test -race`, and `gitleaks`; `lint-test-frontend` on `node:22-alpine`; `build-image` with BuildKit secrets; `update-gitops-image-tag` with pinned kustomize and manual production gate)
 - **`microservices-agent-skills`** — Global Engineering Pack `v6.3.3` (+3) (40 roles, 200 skills: 186 core + 14 overlay, 29 workflows, 63 contracts; paired with workspace [`.agent/`](../.agent/) — see [MICROSERVICES_AGENT_SKILLS_INDEX.md](MICROSERVICES_AGENT_SKILLS_INDEX.md))

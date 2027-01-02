@@ -477,6 +477,12 @@ func generateSuggestions(query string, userID string) []Suggestion {
 - `pricing.price.updated` - Update price in index
 - `warehouse.inventory.changed` - Update availability in index
 
+### Event Reliability, Locking & Elasticsearch Toggle
+- **Distributed Event Lock**: `internal/data/eventbus/event_lock.go` replaces the in-process mutex with `EventLocker` / `NewRedisEventLocker` backed by `common/worker.NewRedisSchedulerLock` (`common@v1.41.0`) using ACL key prefix `search:lock:event:<eventID>` (`60s` TTL, owner-scoped Lua release).
+- **DLQ Persistence & Retry**: `internal/data/eventbus/dlq_persist.go` persists failed events (`stock_consumer.go`, `review_consumer.go`) to `failed_events` instead of ACK-and-drop; `dlq_handler.go` returns HTTP `500` on save failure; `retrypolicy/retry_policy.go` retries transient gRPC (`Unavailable`, `ResourceExhausted`, `DeadlineExceeded`, `Internal`, `Aborted`) and HTTP (`5xx`, `429`) errors with backoff.
+- **Unified DLQ Naming**: Standardized on `dlq.search.<topic>` via `constants.DLQTopicFor` / `SourceTopicFromDLQ`.
+- **Elasticsearch Toggle**: Local/optional deployments support `ENABLE_ELASTICSEARCH=true|false` in `local-k8s/apps/search.yaml` (Option A enabled with ES `8.17.2`, Option C fallback `false`).
+
 ---
 
 ## 🚀 Development Guide

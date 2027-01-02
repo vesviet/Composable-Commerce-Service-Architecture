@@ -263,8 +263,9 @@ CREATE TABLE orders (
   -- Timestamps
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  delivered_at TIMESTAMP WITH TIME ZONE, -- Set when delivered; FindDeliveredBefore queries delivered_at (20270102000001_add_delivered_at_to_orders.sql)
   cancelled_at TIMESTAMP WITH TIME ZONE,
-  completed_at TIMESTAMP WITH TIME ZONE,
+  completed_at TIMESTAMP WITH TIME ZONE, -- Set when completed (distinct from delivered_at)
   
   -- Source tracking
   created_by_service VARCHAR(50) DEFAULT 'checkout-service'
@@ -303,6 +304,7 @@ CREATE INDEX idx_order_items_order ON order_items(order_id);
 
 -- Composite indexes for common queries
 CREATE INDEX idx_orders_customer_status ON orders(customer_id, status);
+CREATE INDEX idx_orders_status_delivered_at ON orders(status, delivered_at) WHERE delivered_at IS NOT NULL;
 ```
 
 #### Partitioning Strategy (Future)
@@ -531,7 +533,7 @@ module gitlab.com/ta-microservices/order
 go 1.27.4
 
 require (
-    gitlab.com/ta-microservices/common v1.39.0
+    gitlab.com/ta-microservices/common v1.41.0
     github.com/go-kratos/kratos/v2 v2.9.2
     github.com/redis/go-redis/v9 v9.5.1
     gorm.io/gorm v1.25.10
@@ -947,5 +949,5 @@ go test -run TestAddToCart_Concurrency -v
 - ✅ **P2 FIX: duplicate Preload**: Removed duplicate `Preload("StatusHistory")` in `FindByID` and `FindByOrderNumber`
 - ✅ **P2 Lint**: errcheck, staticcheck SA1019/SA1029 fixes
 - ✅ **P2 Cleanup**: Removed stale `security.test` (6.4MB), `validation.test` (25MB), `coverage.out`
-- ✅ **Dependencies**: common v1.39.0, catalog v1.3.9, pricing v1.2.1, warehouse v1.2.6
+- **Dependencies**: common v1.41.0, catalog v1.3.9, pricing v1.2.1, warehouse v1.2.6; Testcontainers image aligned to `postgres:16-alpine`
 - ✅ **Build**: clean, lint 0 warnings, 7/7 test suites pass

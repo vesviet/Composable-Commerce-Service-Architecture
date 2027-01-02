@@ -1,7 +1,7 @@
 # 📦 Service Index
 
-> **Last Updated**: 2027-01-02 (aligned with workspace repos, `common` v1.40.0 baseline, and live cluster state) | **Total**: 21 Go services + 2 frontends  
-> **Stack**: Go 1.27.4 (21/21 Go services) · Kratos v2.9.2 · `common` v1.40.0 baseline (12/21 on `v1.40.0`, 9/21 on `v1.39.0`; Wave 0/1 queued for `v1.40.1`) · Next.js 16 · React 19 · PostgreSQL · Redis · Dapr · Kubernetes
+> **Last Updated**: 2027-01-02 (aligned with workspace repos, `common` v1.41.0 rollout, and live cluster state) | **Total**: 21 Go services + 2 frontends  
+> **Stack**: Go 1.27.4 (21/21 Go services) · Kratos v2.9.2 · `common` v1.41.0 (21/21 Go services aligned) · Next.js 16 · React 19 · PostgreSQL · Redis · Dapr · Kubernetes
 
 ---
 
@@ -38,9 +38,9 @@ This file is the canonical source of truth for per-service maturity, versions, a
 **Maturity Tiers**: ⚪ `Scaffold` (initial skeleton) · 🟡 `Feature-Complete (Dev)` (code builds, deployed in `dev` scope only; no staging env yet, no QSA/security audit) · 🔵 `Staging-Verified` (≥60% critical-path test coverage, secret hygiene clean, staging smoke passed) · 🟢 `Production-Live` (live production cluster, SLO alerts, runbooks verified)  
 **Feature Flags**: ✅ SQL table present in `migrations/` · `failed_events` Separate failed-event table · — Not applicable / no SQL table  
 **SQL Table Coverage (21 Go services)**: Worker 21/21 · Outbox 17/21 · Idempotency (`event_idempotency` / `processed_events`) 10/21 · DLQ 3/21 (`analytics`, `review`, `notification`; plus `failed_events` in `order`, `search`) · **Gateway is HTTP-only** (`0` SQL tables, no gRPC server)  
-**Stack Notes**: All 21/21 Go services and `common` are unified on Go `1.27.4`, Kratos `v2.9.2`, `.golangci.yml` v2, `go-redis/v9`, and OpenTelemetry tracing (`0` legacy Gin). `common` baseline is `v1.40.0` (`12/21` on `v1.40.0`, including Slice 3 `auth`, `user`, `pricing`, `promotion`; `9/21` remain on `v1.39.0`; Wave 0/1 additions queued for `common@v1.40.1`). Total API & schema footprint: `568` Proto RPCs and `347` forward Goose SQL migrations (`367` total `.sql` files including `20` archived in `order/migrations/archived/` — `order` has `22` forward + `20` archived). Current active GitOps deployment scope is `dev` only (no `staging` environment); see [GitOps review checklist](10-appendix/checklists/gitops/review_checklist.md) for runtime remediation items.
+**Stack Notes**: All 21/21 Go services and `common` are unified on Go `1.27.4`, Kratos `v2.9.2`, `common@v1.41.0` (`0` `replace` directives), `.golangci.yml` v2, `go-redis/v9`, and OpenTelemetry tracing (`0` legacy Gin). Upcoming `common` working-tree additions include HTTPS `geoip` (with RFC 6598 CGNAT `100.64.0.0/10` and explicit `Lookup` errors), `HS256` `jwt.WithValidMethods`, and `sanitizeColumnName` on `searchFields`. Current active GitOps deployment scope is `dev` only (no `staging` environment); see [GitOps review checklist](10-appendix/checklists/gitops/review_checklist.md) for runtime remediation items.
 
-**Local Cluster (`local-k8s` on `docker-desktop`)**: Slice 3 stack runs **14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler + `metrics-server`**, with memory limits right-sized from `15,956 Mi (100.4%)` to **`13,140 Mi (82.7% of 15,894 Mi)`**.
+**Local Cluster (`local-k8s` on `docker-desktop`)**: Running **`68/68` pods Ready** (`21` Go microservices + `MinIO` + `Elasticsearch 8.17.2` `-Xms512m -Xmx512m`, `redis-state`/`redis-pubsub` `1Gi` `hostpath` PVCs, `PgBouncer` `default_pool_size=4, reserve_pool_size=1, max_db_connections=160`, PostgreSQL `max_connections=200`, `81` Dapr subscriptions with `dlq.<svc>.<topic>`), **`~9.4 GiB` (`9,417 Mi`, `59%`) RAM**, `0` restarts, `0` OOMKills, and Option C fallback via `ENABLE_ELASTICSEARCH=false` in `local-k8s/apps/search.yaml`.
 
 **Target Engineering Standardization Backlog**:
 - **Event Topic Grammar**: Target standard is **3-segment `<domain>.<entity>.<action>`** (currently mixed 2-seg and 3-seg; `return` emits `orders.return.requested`).
@@ -128,11 +128,11 @@ This file is the canonical source of truth for per-service maturity, versions, a
 
 ---
 
-## Common Library (`common` v1.40.0 baseline)
+## Common Library (`common` v1.41.0)
 
 Shared packages used across services (`gitlab.com/ta-microservices/common`):
 
-> **Recent Highlights**: `v1.40.0` is the current baseline tag (`12/21` Go services pinned, including Slice 3 `auth`, `user`, `pricing`, `promotion`; `9/21` remain on `v1.39.0`). Wave 0/1 additions queued for `common@v1.40.1` add `middleware/gateway_signature.go` (`X-Gateway-Signature` + `X-Gateway-Timestamp`), S3 `UploadPresigner`/`PublicObjectURL`, and single-canary circuit breaker `MaxRequests: 1`. Earlier highlights: `v1.39.0` added Redis 7 ACL (`Username`), TLS 1.2+, `utils/rediskey`, prefix-aware rate limiting, and PgBouncer `PreferSimpleProtocol`; `v1.37.0` upgraded to Go `1.27.4` and removed legacy Gin middleware.
+> **Recent Highlights**: All `21/21` Go services are aligned on `common@v1.41.0` (`middleware/gateway_signature.go`, S3 `UploadPresigner`/`PublicObjectURL`, and single-canary circuit breaker `MaxRequests: 1`). Upcoming `common` working-tree additions enforce HTTPS `geoip` (with RFC 6598 CGNAT `100.64.0.0/10` and explicit errors from `Lookup`), `HS256` `jwt.WithValidMethods([]string{"HS256"})`, and `sanitizeColumnName` on `searchFields`. Earlier highlights: `v1.39.0` added Redis 7 ACL (`Username`), TLS 1.2+, `utils/rediskey`, prefix-aware rate limiting, and PgBouncer `PreferSimpleProtocol`; `v1.37.0` upgraded to Go `1.27.4` and removed legacy Gin middleware.
 
 | Package | Purpose | Status |
 |---------|---------|--------|

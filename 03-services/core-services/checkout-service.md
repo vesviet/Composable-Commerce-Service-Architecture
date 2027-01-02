@@ -189,6 +189,7 @@ checkout/
 | `cart_sessions` | Cart metadata (customer_id, guest_token, status, version, expires_at) |
 | `cart_items` | Cart line items (product_id, quantity, unit_price, reservation_id) |
 | `checkout_sessions` | Multi-step checkout state (addresses, shipping, payment, promotions) |
+| `checkout_saga_executions` | Durable saga execution state (`20270102000001_create_checkout_saga_executions_table.sql`; `TIMESTAMPTZ`, `JSONB`, unique `idempotency_key`, statuses `running`/`compensating`/`compensated`/`completed`) |
 | `outbox_events` | Outbox pattern for reliable event publishing |
 | `failed_compensations` | DLQ for failed saga compensation operations |
 
@@ -237,17 +238,23 @@ ConfirmCheckout(req)
     ├─ 9. Final Stock Validation + Extend Reservations
     │     └─ Rollback extended TTLs on partial failure
     │
-    ├─ 10. Create Order & Confirm Promo Reservation (CreateOrderStep)
-    │      ├─ Passes confirm_reservation semantics to lock in promo usage
-    │      └─ Void payment auth + release_promo_reservation DLQ on failure
+    ├─ 10. Create Order (CreateOrderStep)
+    │      └─ Creates order & links reservation metadata
+    │
+    ├─ 11. Confirm Promotions (ConfirmPromotionsStep — AFTER PaymentAuthStep)
+    │      ├─ Confirms promo reservations & releases coupon locks
+    │      └─ On failure, reverse Rollback() invokes releasePromoReservationsWithDLQ
+    │         using context.WithoutCancel(c.Ctx) and persists saga state in checkout_saga_executions
     │
     ├─ 12. Finalize (in transaction)
     │      ├─ Save CartConverted event to outbox
     │      ├─ Mark cart as completed
     │      └─ Delete checkout session
     │
-    └─ 13. Store Idempotency Result (24h TTL)
+    └─ 13. Store Idempotency Result (24h TTL; replay returns ErrIdempotentCheckoutCompleted)
 ```
+
+> **Durable Saga & Payment Timeout**: `confirm_runner.go` persists step progress in `checkout_saga_executions` (`running` / `compensating` / `compensated` / `completed`) to resume after crashes without re-running completed steps and to run panic-safe reverse `Rollback()` compensation on failure. Online payment timeout (`PaymentTimeout`) is **`35m`** (COD exempted; `ReservationPaymentTTL` remains `45m`).
 
 ---
 
@@ -323,7 +330,7 @@ All services use Kubernetes internal DNS for discovery:
 ### Go Module Dependencies (go.mod)
 
 ```
-gitlab.com/ta-microservices/common     v1.39.0
+gitlab.com/ta-microservices/common     v1.41.0
 gitlab.com/ta-microservices/catalog    v1.3.3
 gitlab.com/ta-microservices/customer   v1.2.2
 gitlab.com/ta-microservices/order      v1.1.5

@@ -184,6 +184,20 @@ rpc GetProductBySKU(GetProductBySKURequest) returns (GetProductReply) {
 }
 ```
 
+#### Get Product by Slug (Public)
+```protobuf
+rpc GetProductBySlug(GetProductBySlugRequest) returns (GetProductReply) {
+  option (google.api.http) = {
+    get: "/api/v1/catalog/products/slug/{slug}"
+  };
+}
+```
+- Backed by `products.slug VARCHAR(255)` (field `37` on `Product`, field `22` on create/update requests) with partial unique index `idx_products_slug_active` (`migrations/20270102000001_add_slug_to_products.sql`) and auto-slug generation on create.
+
+#### CMS Legal Pages & SEO Endpoints (Public)
+- `GET /api/v1/cms/pages/{slug}` — Serves seeded published legal pages (`ai-transparency`, `privacy-policy`, `terms`) with SEO JSONB (`migrations/20270102000002_seed_legal_cms_pages.sql`); `CMSPage.ToCMSPageReply()` exposes `Seo` and `MetaData`.
+- `GET /api/v1/cms/seo?path=<slug-or-path>` (`CMSService/GetSEOData`) — Real slug lookup returning SEO field mapping with title/excerpt fallback.
+
 #### Create Product
 ```protobuf
 rpc CreateProduct(CreateProductRequest) returns (CreateProductReply) {
@@ -718,6 +732,12 @@ CATALOG_REDIS_DB=0
 
 # Service Ports
 CATALOG_HTTP_PORT=8015
+
+# Outbox Worker
+OUTBOX_POLL_INTERVAL=1s   # Default 1s; cleanup deletes "processed" rows only (never "failed")
+```
+
+> **Materialized View Allowlist**: `RefreshView` (`internal/data/postgres/materialized_view_refresh.go` and `internal/worker/cron/materialized_view_refresh.go`) enforces an explicit allowlist of `product_search_view` and `product_performance_view`.
 CATALOG_GRPC_PORT=9015
 
 # Search Integration
@@ -799,7 +819,7 @@ module gitlab.com/ta-microservices/catalog
 go 1.27.4
 
 require (
-    gitlab.com/ta-microservices/common v1.39.0
+    gitlab.com/ta-microservices/common v1.41.0
     github.com/go-kratos/kratos/v2 v2.9.2
     github.com/redis/go-redis/v9 v9.16.0
     gorm.io/gorm v1.31.1

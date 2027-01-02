@@ -350,6 +350,16 @@ const CheckoutFlow = () => {
 - **Wishlist**: Save favorite products
 - **Password Management**: Change password, security settings
 
+#### Storefront SEO, Analytics, Loyalty & QA
+- **SEO & SSR Routes**:
+  - `src/app/sitemap.ts` generates absolute URLs from `NEXT_PUBLIC_SITE_URL`; `public/llms.txt` allows `OAI-SearchBot`/`PerplexityBot` and blocks `GPTBot`/`CCBot`.
+  - `/blog`, `/blog/[slug]`, `/deals`, `/pages/[slug]` render as RSC with `generateMetadata`, OG/Twitter/canonicals, `@graph` JSON-LD (`src/components/seo/JsonLd.tsx`), safe CMS block rendering (`SafeCmsContent.tsx`, zero `dangerouslySetInnerHTML`), and `notFound()`.
+  - `/products/[id]` SSR-fetches by UUID or slug (`getProductBySlug` → `GET /api/v1/catalog/products/slug/{slug}`), renders `<h1>` in raw SSR HTML, emits `Product` `@graph` JSON-LD, and returns **true HTTP 404** (removed `loading.tsx` boundaries that caused streamed HTTP 200 soft-404s).
+  - `/profile/orders` returns a `308` redirect to `/orders`; private routes (`(auth)`, `cart`, `checkout`, `orders`, `account`, `returns`, `wishlist`, `loyalty`) emit `noindex, nofollow`.
+- **Analytics Tracking**: `src/lib/analytics/tracker.ts` sends fire-and-forget `POST /api/v1/analytics/events` (`keepalive: true`) via `PageViewTracker`, product detail/card (`product_view`, `add_to_cart`), and checkout success (`purchase`).
+- **Loyalty VND & Flag**: `LoyaltyPointsRedemption.tsx` uses `1 pt = 1,000 VND` (`vi-VN`) and short-circuits when `NEXT_PUBLIC_ENABLE_LOYALTY` (`siteConfig.enableLoyalty`) is false (also gates `/loyalty` navigation and page state).
+- **QA Pyramid**: Vitest unit tests (`44` tests across `18` files, excluding `e2e/**`) plus Playwright + `@axe-core/playwright` (`e2e/seo-and-a11y.spec.ts`, `6` tests verifying sitemap, robots, `308` redirect, pagination, PDP SSR `<h1>`/`@graph`/true 404, and `0` critical/serious a11y violations).
+
 ---
 
 ## 🏗️ Shared Architecture

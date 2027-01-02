@@ -225,6 +225,11 @@ npm run lint
 - XSS protection
 - Content Security Policy
 - Input validation and sanitization
+- Indexing guard: `<meta name="robots" content="noindex, nofollow" />` in `index.html`, `public/robots.txt` (`Disallow: /`), and `X-Robots-Tag: noindex, nofollow` in `security-headers.conf`
+
+### Analytics & QA Updates
+- **Date Range & Revenue Metrics**: Analytics pages (`AnalyticsPage`, `SalesAnalytics`, `ProductAnalytics`, `CustomerAnalytics`) wire `<RangePicker allowClear />` to `start_date`/`end_date` ISO query parameters, keep `GMV (Gross Merchandise Value)` distinct from `Net Revenue`, format currency in `VND` (`vi-VN`), and convert backend `0..1` ratios to `0..100%`.
+- **Vitest Configuration**: Dedicated `vitest.config.ts` (merged from `vite.config.ts` via `mergeConfig`), covering `59` passing tests across `11` test files (`analyticsHelpers.test.ts`, `AnalyticsPages.test.tsx`, `FileUpload.test.tsx`).
 
 ## Performance Optimization
 

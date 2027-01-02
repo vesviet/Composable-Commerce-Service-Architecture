@@ -70,7 +70,7 @@ common/
 require gitlab.com/ta-microservices/common v1.41.0
 ```
 
-> **Current Rollout Status**: `common@v1.41.0` adds `middleware/gateway_signature.go`, S3 `UploadPresigner` and extended `S3Config` fields, and single-canary circuit breaker (`MaxRequests: 1`). Consumers using these APIs (`user`, `order`, `checkout`, `catalog`, `gateway`) pin `v1.41.0`.
+> **Current Rollout Status**: All **21/21 Go microservices** are aligned on `common@v1.41.0` (`0` `replace` directives in `go.mod`). `v1.41.0` includes `middleware/gateway_signature.go`, S3 `UploadPresigner` and extended `S3Config` fields, and single-canary circuit breaker (`MaxRequests: 1`). Upcoming `common` additions in the working tree add HTTPS `geoip` (HTTPS default + HTTPS-validated `GEOIP_API_URL` requiring a single `%s` placeholder, RFC 6598 CGNAT `100.64.0.0/10`, and explicit errors from `Lookup`), `HS256`-only validation via `jwt.WithValidMethods([]string{"HS256"})` in `middleware/auth.go`, and `sanitizeColumnName` validation on `searchFields` in `repository/base_repository.go`.
 
 ### Development Workflow:
 1. **Development**: Make changes in common module
