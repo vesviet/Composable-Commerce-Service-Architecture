@@ -1,7 +1,7 @@
 # 🔄 Business Process Flows
 
 - **Purpose**: Detailed business process flows and sequence diagrams based on actual implementation
-- **Last Updated**: 2026-11-25
+- **Last Updated**: 2027-01-02
 - **Platform Scope**: 23 deployable services; current runtime maturity is tracked in [SERVICE_INDEX.md](../SERVICE_INDEX.md)
 - **Navigation**: [← Business Domains](../02-business-domains/README.md) | [← Back to Main](../README.md) | [Services →](../03-services/README.md)
 
@@ -77,7 +77,7 @@ Our workflows span across 23 specialized microservices organized into clear cate
 - 🎯 Promotion Service (campaigns, coupons, BOGO)
 - 🛍️ Checkout Service (cart management, checkout orchestration)
 - 🛒 Order Service (order lifecycle, status management)
-- 💳 Payment Service (multi-gateway, PCI DSS compliant)
+- 💳 Payment Service (multi-gateway, PCI DSS-oriented gateway tokenization; formal audit pending)
 - 📊 Warehouse Service (inventory, stock reservations, capacity)
 - 📋 Fulfillment Service (pick, pack, ship workflow)
 - 🚚 Shipping Service (multi-carrier integration, tracking)
@@ -204,7 +204,7 @@ Each workflow document includes:
 
 ### **Data Synchronization Patterns**
 - **Product Data:** Catalog → Search (real-time indexing)
-- **Price Data:** Pricing → Search → Catalog (600x faster reads)
+- **Price Data:** Pricing → Search → Catalog (event-driven cached reads)
 - **Stock Data:** Warehouse → Search → Catalog (real-time availability)
 
 ---
@@ -234,7 +234,7 @@ Each workflow document includes:
 - **Rate Limiting:** DDoS protection and abuse prevention
 
 ### **Compliance Standards**
-- **PCI DSS:** Payment card industry compliance
+- **PCI DSS:** Target standard for future QSA assessment (architecture uses gateway tokenization; no card PAN stored)
 - **GDPR:** European data protection compliance
 - **Audit Trails:** Complete operation logging
 
@@ -276,7 +276,7 @@ These workflow guides cover the business flows that span the 23 deployable servi
 
 ---
 
-- **Last Updated**: 2026-03-02
+- **Last Updated**: 2027-01-02
 - **Status Source of Truth**: See [SERVICE_INDEX.md](../SERVICE_INDEX.md) and [GitOps review checklist](../10-appendix/checklists/gitops/review_checklist.md)
 - **GitOps**: Kustomize-based deployment with ArgoCD
 - **Maintained By**: Business Process & Architecture Team

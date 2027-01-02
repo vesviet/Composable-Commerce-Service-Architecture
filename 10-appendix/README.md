@@ -20,7 +20,7 @@
 | Directory | Purpose |
 |-----------|---------|
 | **[checklists/](checklists/)** | Master review directory — workflow reviews, refactor analysis, active issues |
-| **[review-service/](review-service/)** | Per-service review summaries (18 services + master checklist) |
+| **[review-service/](review-service/)** | Per-service review summaries (29 files) |
 | **[service-review-checklists/](service-review-checklists/)** | Per-service detailed review checklists |
 | **[audits/](audits/)** | Performance audits (pagination, preload) |
 
@@ -41,8 +41,8 @@
 
 | Directory | Purpose |
 |-----------|---------|
-| **[test-admin/](test-admin/)** | Admin UI bug reports with evidence screenshots |
-| **[test-bugs/](test-bugs/)** | Order flow bug reports with evidence screenshots |
+| **[test-admin (archived)](archive/2026-02-qa-snapshots/test-admin/)** | Archived Admin UI QA bug reports (Feb 2026 snapshot; screenshots removed, creds redacted) |
+| **[test-bugs (archived)](archive/2026-02-qa-snapshots/test-bugs/)** | Archived order-flow QA bug reports (Feb 2026 snapshot; screenshots removed, creds redacted) |
 
 ---
 
@@ -55,5 +55,5 @@
 
 ---
 
-**Last Updated**: 2026-03-02
+**Last Updated**: 2027-01-02
 **Maintained By**: Platform Team

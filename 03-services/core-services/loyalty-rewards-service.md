@@ -159,4 +159,4 @@ See CHANGELOG.md for detailed version history.
 - [API Documentation](../../04-apis/openapi/loyalty-rewards.openapi.yaml)
 - [Order Service](./order-service.md)
 - [Customer Service](./customer-service.md)
-- [Notification Service](../operational-services/notification-service.md)
+- [Notification Service](../platform-services/notification-service.md)

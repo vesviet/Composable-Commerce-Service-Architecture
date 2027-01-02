@@ -187,7 +187,7 @@
 - [ArgoCD Services Status](../../../../gitops/README.md) - Deployment status
 
 ### Technical Documentation
-- [Process Template](../../../10-appendix/templates/templates/process-template.md) - Template for creating new processes
+- [Process Template](../../../10-appendix/templates/process-template.md) - Template for creating new processes
 - [Event Contracts](../../../04-apis/event-schemas/) - Event schemas referenced in processes
 - [Service Documentation](../../../03-services/README.md) - Individual service details
 - [OpenAPI Specs](../../../04-apis/openapi/) - API contracts and specifications

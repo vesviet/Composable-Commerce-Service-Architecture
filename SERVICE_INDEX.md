@@ -1,6 +1,6 @@
 # 📦 Service Index
 
-> **Last Updated**: 2026-12-02 (sync with workspace repos & `common` v1.39.0) | **Total**: 21 Go services + 2 frontends  
+> **Last Updated**: 2027-01-02 (aligned with workspace repos, `common` v1.39.0, and live code truths) | **Total**: 21 Go services + 2 frontends  
 > **Stack**: Go 1.27.4 (21/21 Go services) · Kratos v2.9.2 · `common` v1.39.0 · Next.js 16 · React 19 · PostgreSQL · Redis · Dapr · Kubernetes
 
 ---
@@ -11,33 +11,39 @@ This file is the canonical source of truth for per-service maturity, versions, a
 
 | # | Service | Domain | HTTP | gRPC | Version | Maturity | Worker | Outbox | Idempotency | DLQ |
 |---|---------|--------|------|------|---------|----------|--------|--------|-------------|-----|
-| 1 | **Auth** | Identity & Access | 8000 | 9000 | `v1.5.0` | 🟢 Production | ✅ | ✅ | — | — |
-| 2 | **User** | Identity & Access | 8001 | 9001 | `v1.2.0` | 🟢 Production | ✅ | ✅ | — | — |
-| 3 | **Customer** | CRM & Analytics | 8003 | 9003 | `v1.5.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 4 | **Catalog** | Product & Content | 8015 | 9015 | `v1.6.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 5 | **Pricing** | Product & Content | 8002 | 9002 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 6 | **Promotion** | Product & Content | 8011 | 9011 | `v1.5.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 7 | **Checkout** | Commerce Flow | 8010 | 9010 | `v1.7.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 8 | **Order** | Commerce Flow | 8004 | 9004 | `v1.5.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 9 | **Payment** | Commerce Flow | 8005 | 9005 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 10 | **Warehouse** | Inventory | 8006 | 9006 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 11 | **Fulfillment** | Order Fulfillment | 8008 | 9008 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 12 | **Shipping** | Logistics | 8012 | 9012 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 13 | **Return** | Post-Purchase | 8013 | 9013 | `v1.3.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 14 | **Loyalty** | Post-Purchase | 8014 | 9014 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 15 | **Gateway** | Platform | 80 | 81 | `v1.3.0` | 🟢 Production | ✅ | — | ✅ | ✅ |
-| 16 | **Search** | Platform | 8017 | 9017 | `v1.2.0` | 🟢 Production | ✅ | — | ✅ | ✅ |
-| 17 | **Analytics** | Platform | 8019 | 9019 | `v1.5.0` | 🟢 Production | ✅ | — | ✅ | ✅ |
-| 18 | **Review** | Platform | 8016 | 9016 | `v1.5.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 19 | **Common Ops** | Platform | 8018 | 9018 | `v1.4.0` | 🟢 Production | ✅ | ✅ | ✅ | — |
-| 20 | **Notification** | Operations | 8009 | 9009 | `v1.3.0` | 🟢 Production | ✅ | ✅ | ✅ | ✅ |
-| 21 | **Location** | Operations | 8007 | 9007 | `v1.2.0` | 🟢 Production | ✅ | ✅ | — | — |
-| — | **Frontend** | UI (Next.js 16) | 3000 | — | `v1.1.0` | — | — | — | — | — |
-| — | **Admin** | UI (React 19 + Vite) | 3001 | — | `v1.0.0` | — | — | — | — | — |
+| 1 | **Auth** | Identity & Access | 8000 | 9000 | `v1.5.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | — | — |
+| 2 | **User** | Identity & Access | 8001 | 9001 | `v1.2.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | — | — |
+| 3 | **Customer** | CRM & Analytics | 8003 | 9003 | `v1.5.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 4 | **Catalog** | Product & Content | 8015 | 9015 | `v1.6.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 5 | **Pricing** | Product & Content | 8002 | 9002 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 6 | **Promotion** | Product & Content | 8011 | 9011 | `v1.5.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 7 | **Checkout** | Commerce Flow | 8010 | 9010 | `v1.7.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 8 | **Order** | Commerce Flow | 8004 | 9004 | `v1.5.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 9 | **Payment** | Commerce Flow | 8005 | 9005 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 10 | **Warehouse** | Inventory | 8006 | 9006 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 11 | **Fulfillment** | Order Fulfillment | 8008 | 9008 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 12 | **Shipping** | Logistics | 8012 | 9012 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 13 | **Return** | Post-Purchase | 8013 | 9013 | `v1.3.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 14 | **Loyalty** | Post-Purchase | 8014 | 9014 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 15 | **Gateway** | Platform | 80 | — | `v1.3.0` | 🟡 Feature-Complete (Dev) | ✅ | — | ✅ | ✅ |
+| 16 | **Search** | Platform | 8017 | 9017 | `v1.2.0` | 🟡 Feature-Complete (Dev) | ✅ | — | ✅ | ✅ |
+| 17 | **Analytics** | Platform | 8019 | 9019 | `v1.5.0` | 🟡 Feature-Complete (Dev) | ✅ | — | ✅ | ✅ |
+| 18 | **Review** | Platform | 8016 | 9016 | `v1.5.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 19 | **Common Ops** | Platform | 8018 | 9018 | `v1.4.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | — |
+| 20 | **Notification** | Operations | 8009 | 9009 | `v1.3.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | ✅ | ✅ |
+| 21 | **Location** | Operations | 8007 | 9007 | `v1.2.0` | 🟡 Feature-Complete (Dev) | ✅ | ✅ | — | — |
+| — | **Frontend** | UI (Next.js 16) | 3000 | — | `v1.1.0` | 🟡 Feature-Complete (Dev) | — | — | — | — |
+| — | **Admin** | UI (React 19 + Vite) | 3001 | — | `v1.0.0` | 🟡 Feature-Complete (Dev) | — | — | — | — |
 
-**Legend**: 🟢 Production-ready · 🟡 Near-production · 🟠 Partial implementation · ✅ Implemented · — Not applicable  
-**Coverage (21 Go services)**: Worker 21/21 · Outbox 18/21 · Idempotency 18/21 · DLQ 17/21  
-**Stack Notes**: All 21/21 Go services and `common` are unified on Go `1.27.4`, Kratos `v2.9.2`, `.golangci.yml` v2, `go-redis/v9`, and OpenTelemetry tracing (`0` legacy Gin; all 21/21 Go services pin `common v1.39.0`). Total API & schema footprint: `568` Proto RPCs and `346` forward Goose SQL migrations (`366` total `.sql` files including `order/migrations/archived`). All 21/21 Go services are 🟢 Production-ready (`gateway`, `analytics`, and `search` do not use Transactional Outbox).
+**Maturity Tiers**: ⚪ `Scaffold` (initial skeleton) · 🟡 `Feature-Complete (Dev)` (code builds, deployed in `dev` scope only; pending staging gates) · 🔵 `Staging-Verified` (≥60% critical-path test coverage, secret hygiene clean, staging smoke passed) · 🟢 `Production-Live` (live production cluster, SLO alerts, runbooks verified)  
+**Feature Flags**: ✅ Implemented · — Not applicable  
+**Coverage (21 Go services)**: Worker 21/21 · Outbox 18/21 · Idempotency 18/21 · DLQ 17/21 · **Gateway is HTTP-only** (`gateway/internal/server/server.go` exposes HTTP only, no gRPC server)  
+**Stack Notes**: All 21/21 Go services and `common` are unified on Go `1.27.4`, Kratos `v2.9.2`, `.golangci.yml` v2, `go-redis/v9`, and OpenTelemetry tracing (`0` legacy Gin; all 21/21 Go services pin `common v1.39.0`). Total API & schema footprint: `568` Proto RPCs and `346` forward Goose SQL migrations (`366` total `.sql` files including `order/migrations/archived`). Current active GitOps deployment scope is `dev` only (no `staging` environment); see [GitOps review checklist](10-appendix/checklists/gitops/review_checklist.md) for runtime remediation items.
+
+**Target Engineering Standardization Backlog**:
+- **Event Topic Grammar**: Target standard is **3-segment `<domain>.<entity>.<action>`** (currently mixed 2-seg and 3-seg across `payment`, `order`, and `return`; `return` emits `orders.return.*` pending migration to `returns.return.*`).
+- **Discount Ownership**: Deprecate `pricing/internal/biz/discount/` in favor of `promotion` as the sole owner of coupons, BOGO, and campaign discounts.
+- **Auth JWT Signing**: Currently uses **HS256** (`auth/internal/biz/token/token.go`); migrating to RS256 remains a future security hardening item, not shipped.
 
 ---
 
@@ -47,7 +53,7 @@ This file is the canonical source of truth for per-service maturity, versions, a
 | Service | Purpose | Key Dependencies |
 |---------|---------|-----------------|
 | **Checkout** | Cart management, price revalidation, checkout orchestration | Order, Payment, Pricing, Promotion, Shipping |
-| **Order** | Order lifecycle (8 states), cancellation, capture retry, cleanup jobs | Payment, Warehouse, Fulfillment, Shipping, Customer |
+| **Order** | Order lifecycle (14 states in `internal/constants`), cancellation, capture retry, cleanup jobs | Payment, Warehouse, Fulfillment, Shipping, Customer |
 | **Payment** | Payment processing (Stripe, PayPal, VNPay, MoMo), fraud detection (GeoIP + VPN), refunds | External payment gateways, ip-api.com |
 
 ### 📦 Product & Content
@@ -73,7 +79,7 @@ This file is the canonical source of truth for per-service maturity, versions, a
 ### 🔐 Identity & Access
 | Service | Purpose | Key Dependencies |
 |---------|---------|-----------------|
-| **Auth** | JWT (RS256), Session Management, Token Rotation, OAuth2 (Google/GitHub/Facebook), TOTP MFA & recovery codes | PostgreSQL, Redis |
+| **Auth** | JWT (HS256), Session Management, Token Rotation, OAuth2 (Google/GitHub/Facebook), TOTP MFA & recovery codes | PostgreSQL, Redis |
 | **User** | User profiles, RBAC, service access control | Auth |
 | **Customer** | Customer profiles, addresses, segmentation, audit logging, LTV analytics | Order (events), Auth |
 

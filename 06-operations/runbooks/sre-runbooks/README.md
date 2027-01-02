@@ -1,197 +1,128 @@
 # SRE Runbooks Index
 
-> **Quick reference guide for all service runbooks. Each runbook contains health checks, common issues, recovery steps, monitoring, and emergency contacts.**
+> **Quick reference guide for service-specific SRE runbooks.** For canonical service maturity, versions, and ports, always defer to [SERVICE_INDEX.md](../../../SERVICE_INDEX.md) and [PORT_ALLOCATION_STANDARD.md](../../../../gitops/docs/PORT_ALLOCATION_STANDARD.md).
 
-## 📋 Runbooks by Service
-
-### Core Infrastructure Services
-
-| Service | Port | Health Check | Runbook |
-|---------|------|--------------|---------|
-| **Gateway** | 8080 | `GET /health` | [gateway-runbook.md](./gateway-runbook.md) |
-| | | | API routing, JWT validation, upstream service issues |
-
-### Order & Fulfillment Services
-
-| Service | Port | Health Check | Runbook |
-|---------|------|--------------|---------|
-| **Order** | 8004, 9004 | `GET /health` | [order-service-runbook.md](./order-service-runbook.md) |
-| | | | Order creation, cart operations, event publishing |
-| **Fulfillment** | 8010, 9010 | `GET /health` | [fulfillment-service-runbook.md](./fulfillment-service-runbook.md) |
-| | | | Fulfillment creation, picklist generation, batch processing |
-
-### Product & Inventory Services
-
-| Service | Port | Health Check | Runbook |
-|---------|------|--------------|---------|
-| **Catalog** | 8015, 9015 | `GET /api/v1/catalog/health` | [catalog-service-runbook.md](./catalog-service-runbook.md) |
-| | | | Stock sync, product search, cache optimization |
-| **Warehouse** | 8008, 9008 | `GET /health` | [warehouse-service-runbook.md](./warehouse-service-runbook.md) |
-| | | | Stock updates, inventory reconciliation, reservations |
-| **Pricing** | 8002, 9002 | `GET /health` | [pricing-service-runbook.md](./pricing-service-runbook.md) |
-| | | | Price calculation, price sync, cache hit rate |
-| **Search** | 8010, 9010 | `GET /health` | [search-service-runbook.md](./search-service-runbook.md) |
-| | | | Elasticsearch cluster, search performance, indexing |
-
-### Customer & User Services
-
-| Service | Port | Health Check | Runbook |
-|---------|------|--------------|---------|
-| **Customer** | 8007, 9007 | `GET /health` | [customer-service-runbook.md](./customer-service-runbook.md) |
-| | | | Customer profiles, addresses, segmentation |
-| **User** | 8001, 9001 | `GET /health` | [user-service-runbook.md](./user-service-runbook.md) |
-| | | | User management, roles, permissions, Elasticsearch |
-| **Auth** | 8000, 9000 | `GET /health` | [auth-service-runbook.md](./auth-service-runbook.md) |
-| | | | JWT validation, login failures, session management |
-
-### Payment & Shipping Services
-
-| Service | Port | Health Check | Runbook |
-|---------|------|--------------|---------|
-| **Payment** | 8005, 9005 | `GET /api/v1/payments/health` | [payment-service-runbook.md](./payment-service-runbook.md) |
-| | | | Payment processing, gateway webhooks, refunds, PCI compliance |
-| **Shipping** | 8006, 9006 | `GET /health` | [shipping-service-runbook.md](./shipping-service-runbook.md) |
-| | | | Shipment creation, carrier APIs, tracking updates |
-
-### Marketing & Engagement Services
-
-| Service | Port | Health Check | Runbook |
-|---------|------|--------------|---------|
-| **Promotion** | 8003, 9003 | `GET /health` | [promotion-service-runbook.md](./promotion-service-runbook.md) |
-| | | | Promotion application, coupon usage, discount calculation |
-| **Notification** | 8009, 9009 | `GET /health` | [notification-service-runbook.md](./notification-service-runbook.md) |
-| | | | Email/SMS/Push delivery, provider connectivity |
-| **Review** | 8014, 9014 | `GET /health` | [review-service-runbook.md](./review-service-runbook.md) |
-| | | | Review creation, rating aggregation, moderation |
-| **Loyalty Rewards** | 8013, 9013 | `GET /health` | [loyalty-rewards-service-runbook.md](./loyalty-rewards-service-runbook.md) |
-| | | | Points awarding, tier upgrades, redemptions, referrals |
+**Last Updated**: 2027-01-02  
+**Owner**: Platform & SRE Team  
+**Total Runbook Files**: 17 (`16` service runbooks + `1` search event-processing runbook)
 
 ---
 
-## 🚨 Quick Troubleshooting Guide
+## Runbooks by Service
+
+### Core Infrastructure & Platform
+
+| Service | HTTP / gRPC | Health Check | Runbook |
+|---|---|---|---|
+| **Gateway** | `80` / `—` (HTTP-only) | `GET /health` | [gateway-runbook.md](./gateway-runbook.md) — routing, JWT validation, upstream circuit breakers |
+| **Search** | `8017` / `9017` | `GET /health` | [search-service-runbook.md](./search-service-runbook.md) — Elasticsearch cluster, indexing, queries |
+| **Search (Events)** | `8017` / `9017` | `GET /health` | [search-event-processing-runbook.md](./search-event-processing-runbook.md) — sync & DLQ reprocessing |
+
+### Commerce Flow
+
+| Service | HTTP / gRPC | Health Check | Runbook |
+|---|---|---|---|
+| **Order** | `8004` / `9004` | `GET /health` | [order-service-runbook.md](./order-service-runbook.md) — 14-state lifecycle, cancel, capture retry |
+| **Payment** | `8005` / `9005` | `GET /api/v1/payments/health` | [payment-service-runbook.md](./payment-service-runbook.md) — gateways, webhooks, refunds, tokenization |
+
+### Product & Pricing
+
+| Service | HTTP / gRPC | Health Check | Runbook |
+|---|---|---|---|
+| **Catalog** | `8015` / `9015` | `GET /api/v1/catalog/health` | [catalog-service-runbook.md](./catalog-service-runbook.md) — products, EAV, stock/price sync |
+| **Pricing** | `8002` / `9002` | `GET /health` | [pricing-service-runbook.md](./pricing-service-runbook.md) — price rules, tax, cache hit rate |
+| **Promotion** | `8011` / `9011` | `GET /health` | [promotion-service-runbook.md](./promotion-service-runbook.md) — campaigns, coupons, order reversals |
+
+### Inventory, Fulfillment & Logistics
+
+| Service | HTTP / gRPC | Health Check | Runbook |
+|---|---|---|---|
+| **Warehouse** | `8006` / `9006` | `GET /health` | [warehouse-service-runbook.md](./warehouse-service-runbook.md) — stock, reservations, WMS |
+| **Fulfillment** | `8008` / `9008` | `GET /health` | [fulfillment-service-runbook.md](./fulfillment-service-runbook.md) — picklist, packing, SLA checks |
+| **Shipping** | `8012` / `9012` | `GET /health` | [shipping-service-runbook.md](./shipping-service-runbook.md) — GHN, Grab, tracking webhooks |
+
+### Identity & Customer
+
+| Service | HTTP / gRPC | Health Check | Runbook |
+|---|---|---|---|
+| **Auth** | `8000` / `9000` | `GET /health` | [auth-service-runbook.md](./auth-service-runbook.md) — JWT (HS256), sessions, OAuth2, MFA |
+| **User** | `8001` / `9001` | `GET /health` | [user-service-runbook.md](./user-service-runbook.md) — admin users, RBAC, permissions |
+| **Customer** | `8003` / `9003` | `GET /health` | [customer-service-runbook.md](./customer-service-runbook.md) — profiles, addresses, segments |
+
+### Engagement & Operations
+
+| Service | HTTP / gRPC | Health Check | Runbook |
+|---|---|---|---|
+| **Notification** | `8009` / `9009` | `GET /health` | [notification-service-runbook.md](./notification-service-runbook.md) — email, SMS, push, in-app |
+| **Review** | `8016` / `9016` | `GET /health` | [review-service-runbook.md](./review-service-runbook.md) — reviews, ratings, rule-based moderation |
+| **Loyalty Rewards** | `8014` / `9014` | `GET /health` | [loyalty-rewards-service-runbook.md](./loyalty-rewards-service-runbook.md) — points, tiers, referrals |
+
+### Go Services Pending Dedicated SRE Runbooks (5)
+
+| Service | HTTP / gRPC | Notes |
+|---|---|---|
+| **Checkout** | `8010` / `9010` | Cart & checkout orchestration |
+| **Return** | `8013` / `9013` | Returns, exchanges, refunds, restock |
+| **Location** | `8007` / `9007` | VN location tree & address validation |
+| **Common Ops** | `8018` / `9018` | Task orchestration, MinIO file ops |
+| **Analytics** | `8019` / `9019` | Event-based BI & cohort metrics |
+
+---
+
+## Quick Troubleshooting Guide
 
 ### Service Won't Start
-1. Check health endpoint: `curl http://localhost:PORT/health`
-2. Check logs: `docker compose logs -f SERVICE-NAME`
-3. Check database connectivity
-4. Check Consul registration
-5. Check port conflicts
+1. Check pod status: `kubectl get pods -n <service>-dev`
+2. Check events/describe: `kubectl describe pod <pod> -n <service>-dev`
+3. Check logs: `kubectl logs -f <pod> -n <service>-dev -c <service>`
+4. Verify Dapr sidecar readiness and database/Redis connectivity
+5. Verify Consul registration and port alignment against [SERVICE_INDEX.md](../../../SERVICE_INDEX.md)
 
 ### High Error Rate
-1. Check service logs for errors
-2. Check database connection pool
-3. Check external service connectivity
-4. Check rate limits
-5. Check resource usage (CPU, memory)
-
-### Slow Performance
-1. Check database query performance
-2. Check cache hit rate
-3. Check external service latency
-4. Check connection pool usage
-5. Check for deadlocks or locks
+1. Check recent errors: `kubectl logs deployment/<service> -n <service>-dev --since=5m | grep -i error`
+2. Inspect PostgreSQL pool exhaustion and downstream gRPC timeouts
+3. Check external provider health (payment gateways, carriers, email/SMS)
+4. Inspect CPU/memory limits and restart counts
 
 ### Event Processing Issues
-1. Check Dapr sidecar status
-2. Check event subscription
-3. Check Redis Streams
-4. Check event handler logs
-5. Verify event schema compatibility
+1. Check worker pod: `kubectl get pods -n <service>-dev -l app=<service>-worker`
+2. Check Dapr sidecar logs (`-c daprd`) for subscription or port errors (`app-port: 5005`, `grpc`)
+3. Check DLQ topic (`dlq.<service>.<topic>`) and `outbox_events` retry queue
+4. Follow [DLQ Replay Runbook](../../../10-appendix/runbooks/dlq-replay-runbook.md)
 
 ---
 
-## 📊 Common Monitoring Metrics
+## Common Kubernetes & ArgoCD Recovery Commands
 
-All services expose Prometheus metrics at `/metrics`. Key metrics to monitor:
-
-- **Request Rate**: `{service}_requests_total`
-- **Error Rate**: `{service}_errors_total`
-- **Latency**: `{service}_request_duration_seconds`
-- **Database**: Connection pool, query duration
-- **Cache**: Hit rate, miss rate
-- **Events**: Published, consumed, failures
-
----
-
-## 🔧 Common Recovery Commands
-
-### Service Restart
 ```bash
-# Graceful restart
-docker compose restart SERVICE-NAME
+# Rolling restart (replace <ns> with <service>-dev or production namespace)
+kubectl rollout restart deployment/<service> -n <ns>
+kubectl rollout status deployment/<service> -n <ns>
 
-# Force restart
-docker compose up -d --force-recreate SERVICE-NAME
-```
+# Inspect ArgoCD sync state
+argocd app list
+argocd app get <service>-dev
 
-### Database Backup/Restore
-```bash
-# Backup
-docker compose exec postgres pg_dump -U USER DB_NAME > backup.sql
-
-# Restore
-docker compose exec -T postgres psql -U USER DB_NAME < backup.sql
-```
-
-### Clear Cache
-```bash
-# Redis cache
-docker compose exec redis redis-cli FLUSHDB
-
-# Service-specific cache
-docker compose exec redis redis-cli --scan --pattern "PATTERN:*" | xargs redis-cli DEL
-```
-
-### Check Service Discovery
-```bash
-# Consul services
+# Verify Consul service health (port-forward Consul if running in-cluster)
+kubectl port-forward -n infrastructure svc/consul-agent 8500:8500
 curl http://localhost:8500/v1/catalog/services
-
-# Service health
-curl http://localhost:8500/v1/health/service/SERVICE-NAME
 ```
 
 ---
 
-## 📞 Emergency Contacts
+## Escalation & Support
 
-- **On-Call Engineer**: Check PagerDuty
-- **Platform Team**: platform-team@company.com
-- **Database Admin**: dba@company.com
-- **SRE Team**: sre@company.com
-
----
-
-## 📝 Runbook Maintenance
-
-**Update runbooks when:**
-- New common issues are discovered
-- Recovery procedures change
-- Monitoring thresholds change
-- Service configuration changes
-- After incident post-mortem
-
-**Runbook Template:**
-- Quick Health Check
-- Common Issues & Quick Fixes
-- Recovery Steps
-- Monitoring & Alerts
-- Database Maintenance (if applicable)
-- Emergency Contacts
-- Logs Location
-- Configuration Details
+- **Primary Channel**: `#ops-critical-alerts` / `#platform-engineering`
+- **Owner**: Platform & SRE Team
+- **Database Issues**: Database Engineering (`#ops-general`)
+- **Security Incidents**: Security Team (`#security-incidents`)
 
 ---
 
-## 🔗 Related Documentation
+## Related Documentation
 
-- [API Contracts](../../../04-apis/openapi/) - OpenAPI specifications
-- [Event Contracts](../../../04-apis/event-schemas/) - JSON Schema event definitions
-- [Architecture Decisions](../../../08-architecture-decisions/README.md) - ADR documents
-- [Design Docs](../../../01-architecture/README.md) - Technical design documents
-- [DDD Context Map](../../../02-business-domains/README.md) - Domain boundaries
-
----
-
-**Last Updated:** 2025-11-17  
-**Total Runbooks:** 17 services
+- [SERVICE_INDEX.md](../../../SERVICE_INDEX.md) — canonical ports, versions, and maturity tiers
+- [API Contracts](../../../04-apis/openapi/) — OpenAPI specifications
+- [Event Schemas](../../../04-apis/event-schemas/) — JSON Schema event definitions
+- [GitOps Repository](../../../../gitops/README.md) — Kustomize overlays & ArgoCD bootstrap
+- [Local Kubernetes Stack](../../../../local-k8s/README.md) — Docker Desktop dev stack

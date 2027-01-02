@@ -29,7 +29,7 @@ Our operational flow documentation covers the critical backend processes that en
 - **Scope**: Customer inquiries, complaints, and support requests across all channels
 - **Services**: 6 services involved (Gateway, Customer Service, Order, Payment, Return, Analytics)
 - **Duration**: <2 minutes first response, <24 hours resolution
-- **Key Features**: Multi-channel support, automated triage, AI-powered chatbot, escalation procedures
+- **Key Features**: Multi-channel support, automated triage, rule-based routing, escalation procedures *(AI chatbot planned)*
 
 **Business Impact**: Customer satisfaction, operational efficiency, cost optimization, brand reputation
 
@@ -241,7 +241,7 @@ graph TB
 **Quality Assurance Programs:**
 - **Six Sigma**: Data-driven process improvement methodology
 - **Lean Operations**: Waste reduction and efficiency optimization
-- **ISO 9001**: Quality management system certification
+- **ISO 9001**: Target quality management reference (not certified)
 - **Continuous Monitoring**: Real-time quality metrics and alerts
 
 **Performance Management:**
@@ -313,7 +313,7 @@ graph TB
 ### **Near-Term Enhancements (Q1 2026)**
 
 **🔄 In Development:**
-- **Advanced Warehouse Automation**: Robotic picking and packing systems
+- **Advanced Warehouse Automation (Future)**: Automated picking and packing evaluation
 - **AI-Powered Demand Forecasting**: Machine learning demand prediction
 - **Predictive Quality Control**: AI-based quality issue prediction
 - **Advanced Analytics**: Real-time operational optimization recommendations
@@ -321,8 +321,8 @@ graph TB
 ### **Future Roadmap (Q2-Q4 2026)**
 
 **🚧 Planned Features:**
-- **Fully Automated Fulfillment**: Lights-out warehouse operations
-- **Blockchain Supply Chain**: End-to-end supply chain transparency
+- **Fulfillment Automation (Future)**: Extended warehouse automation evaluation
+- **Supply Chain Traceability (Future)**: Extended provenance tracking evaluation
 - **IoT Integration**: Smart sensors for real-time operational monitoring
 - **Autonomous Logistics**: Self-optimizing logistics and delivery networks
 
@@ -333,14 +333,14 @@ graph TB
 ### **Industry Standards**
 
 **Quality Management:**
-- **ISO 9001**: Quality management system certification
-- **ISO 14001**: Environmental management system
-- **OHSAS 18001**: Occupational health and safety management
-- **GMP**: Good Manufacturing Practices for product handling
+- **ISO 9001**: Target quality management reference (not certified)
+- **ISO 14001**: Target environmental management reference (not certified)
+- **ISO 45001**: Target occupational health and safety reference (not certified; replaces deprecated OHSAS 18001)
+- **GMP**: Applicable only if regulated verticals are launched (not certified)
 
 **Security & Compliance:**
-- **SOC 2**: Security and availability controls
-- **PCI DSS**: Payment card industry data security standards
+- **SOC 2**: Target security/availability framework (not audited)
+- **PCI DSS**: Target framework — architecture uses gateway tokenization with no PAN stored (not QSA-certified)
 - **GDPR**: General data protection regulation compliance
 - **Local Regulations**: Vietnamese commerce and labor law compliance
 
@@ -416,6 +416,6 @@ graph TB
 
 ---
 
-- **Last Updated**: March 2, 2026
+- **Last Updated**: 2027-01-02
 - **Status Source of Truth**: See [SERVICE_INDEX.md](../../SERVICE_INDEX.md) and [GitOps review checklist](../../10-appendix/checklists/gitops/review_checklist.md)
 - **Maintained By**: Operations & Process Excellence Team

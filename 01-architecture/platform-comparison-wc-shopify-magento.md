@@ -77,7 +77,7 @@ graph TB
 | **Payment gateways** | Stripe, VNPay, MoMo + COD | 100+ plugins (Stripe, PayPal, etc.) | Shopify Payments + 100+ providers | PayPal, Stripe, Braintree, etc. |
 | **VN-specific gateways** | ✅ VNPay, MoMo native | ⚠️ Via 3rd-party plugin | ⚠️ Limited VN support | ⚠️ Via extension |
 | **Gateway failover** | ✅ Automatic failover between gateways | ❌ | ❌ | ❌ |
-| **Fraud detection** | ✅ GeoIP + VPN/proxy detection + ML model | ❌ Plugin-based | ✅ Shopify Protect | ⚠️ Signifyd/etc integration |
+| **Fraud detection** | ✅ GeoIP + VPN/proxy + heuristic rules (external ML model scaffold) | ❌ Plugin-based | ✅ Shopify Protect | ⚠️ Signifyd/etc integration |
 | **Circuit breaker** | ✅ Per-gateway circuit breakers | ❌ | ✅ Internal | ❌ |
 | **Rate limiting** | ✅ Per-gateway rate limits | ❌ | ✅ Internal | ❌ |
 | **Reconciliation** | ✅ Automated reconciliation job | ❌ Manual | ✅ Shopify Balance | ⚠️ Manual/3rd party |
@@ -111,7 +111,7 @@ graph TB
 | Aspect | 🟠 Ours | 🟣 WooCommerce | 🟢 Shopify | 🔵 Magento |
 |--------|-------|----------------|------------|------------|
 | **Event system** | Dapr PubSub (Redis Streams) — async, decoupled | WordPress Hooks (sync, in-process) | Webhooks (HTTP callback) | Magento Events/Observers (sync, in-process) |
-| **Transactional outbox** | ✅ 17 services use outbox pattern | ❌ | ❌ | ❌ |
+| **Transactional outbox** | ✅ 18/21 Go services use outbox pattern | ❌ | ❌ | ❌ |
 | **Event idempotency** | ✅ DB-level per consumer | ❌ | ❌ (webhook retry is "at least once") | ❌ |
 | **Saga pattern** | ✅ Multi-phase payment saga with DLQ + compensation | ❌ | ❌ (internal, closed) | ❌ |
 | **Dead Letter Queue** | ✅ Failed events tracked + alert | ❌ | ❌ | ❌ |
@@ -200,4 +200,4 @@ graph TB
 4. 🔌 Need plugin ecosystem — everything must be built in-house
 5. 💰 Low budget — K8s infra + Go dev team ≠ cheap
 
-> **Bottom line**: This platform delivers what **Magento Enterprise charges $200K+/year in licensing** — payment saga, multi-warehouse WMS, event-driven architecture, transactional outbox, fraud detection — with **zero license fees** and **full source ownership**. Core flows (checkout → order → payment → fulfillment → shipping → return) are fully implemented.
+> **TCO & Scope Note**: Self-hosting avoids enterprise SaaS/platform licensing fees, but **total cost of ownership** includes Kubernetes infrastructure, payment gateway transaction fees (Stripe/VNPay/MoMo), monitoring, and dedicated Go/DevOps engineering. Current platform maturity is **`Feature-Complete (Dev)`** (see [SERVICE_INDEX.md](../SERVICE_INDEX.md)).

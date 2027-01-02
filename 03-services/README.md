@@ -2,7 +2,7 @@
 
 - **Platform**: E-Commerce Microservices Platform
 - **Version**: 2.2.0
-- **Last Updated**: 2026-11-23
+- **Last Updated**: 2027-01-02
 - **Total Services**: 21 Go services + 2 frontends
 - **Documentation Coverage**: 23/23 services documented
 - **Maturity Source of Truth**: [SERVICE_INDEX.md](../SERVICE_INDEX.md)
@@ -61,7 +61,7 @@ All 23 services now have comprehensive documentation:
 - [**Promotion Service**](core-services/promotion-service.md) - Campaigns, coupons, BOGO, tiered discounts
 - [**Checkout Service**](core-services/checkout-service.md) - Cart management, checkout orchestration
 - [**Order Service**](core-services/order-service.md) - Order lifecycle, status management, editing
-- [**Payment Service**](core-services/payment-service.md) - Payment processing, gateways, refunds (PCI DSS)
+- [**Payment Service**](core-services/payment-service.md) - Payment processing, gateways, refunds (gateway tokenization; no PAN stored)
 - [**Warehouse Service**](core-services/warehouse-service.md) - Inventory, stock movements, reservations
 - [**Fulfillment Service**](core-services/fulfillment-service.md) - Order fulfillment, picking, packing
 - [**Shipping Service**](core-services/shipping-service.md) - Carrier integrations, rates, tracking
@@ -78,8 +78,6 @@ All 23 services now have comprehensive documentation:
 - [**Location Service**](platform-services/location-service.md) - Geocoding, address validation, zones
 - [**Admin Service**](platform-services/admin-service.md) - Internal dashboard for operations
 - [**Frontend Service**](platform-services/frontend-service.md) - Customer facing storefront
-
-> **Operational Overviews**: Concise operational summaries for Analytics, Location, and Notification are also maintained under [operational-services/](operational-services/).
 
 ### 📋 Documentation Standards
 
@@ -103,16 +101,17 @@ graph TB
     A[Gateway Service] --> B[Auth Service]
     A --> C[User Service]
     A --> D[Customer Service]
-    A --> E[Order/Cart Service]
+    A --> E[Checkout Service]
+    E --> E2[Order Service]
     A --> F[Catalog Service]
     A --> G[Payment Service]
 
     B --> H[User Service]
     B --> I[Customer Service]
 
-    E --> J[Pricing Service]
-    E --> K[Warehouse Service]
-    E --> L[Shipping Service]
+    E2 --> J[Pricing Service]
+    E2 --> K[Warehouse Service]
+    E2 --> L[Shipping Service]
     E --> M[Promotion Service]
 
     G --> N[Fulfillment Service]
@@ -129,7 +128,8 @@ graph LR
     D -->|Admin| E[User Service]
     D -->|Customer| F[Customer Service]
 
-    F --> G[Order/Cart Service]
+    F --> G[Checkout Service]
+    G --> G2[Order Service]
     G --> H[Catalog Service]
     G --> I[Pricing Service]
     G --> J[Payment Service]
@@ -246,7 +246,8 @@ graph LR
 
 ### Development Teams
 - **Customer Service**: Customer domain logic, profiles, segmentation
-- **Order/Cart Service**: Shopping cart, order processing, checkout
+- **Checkout Service**: Shopping cart, price revalidation, checkout orchestration
+- **Order Service**: Order lifecycle (14 states), status transitions, cancellation, edit history
 - **User Service**: Admin user management, RBAC, permissions
 - **Auth Service**: Authentication, sessions, tokens, security
 
@@ -285,10 +286,10 @@ graph LR
 
 ---
 
-**Documentation Version**: 2.2.0  
-**Last Updated**: 2026-11-23  
-**Coverage**: 23/23 services documented  
-**Maturity**: 21/21 Go services production-ready — see [SERVICE_INDEX.md](../SERVICE_INDEX.md)  
-**Review Status**: ✅ Audited and cleaned up (March 2, 2026)
+**Documentation Version**: 2.2.0
+**Last Updated**: 2027-01-02
+**Coverage**: 23/23 services documented
+**Maturity**: 21/21 Go services + 2 UIs `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../SERVICE_INDEX.md)
+**Owner**: Platform Team
 
 **Quick Reference**: See [SERVICE_INDEX.md](../SERVICE_INDEX.md) for complete service catalog

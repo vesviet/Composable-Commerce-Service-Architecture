@@ -30,9 +30,9 @@ The current platform consists of **23 deployable services** (**21 Go microservic
 - **Conceptual Flow Sketches**: [Seller & Merchant Flow](../../05-workflows/operational-flows/seller-merchant.md) §10 outlines initial B2B/Wholesale ideas (B2B buyer registration, tiered pricing, quote requests, Net 30).
 
 ### 3 Blocking Prerequisites to Resolve Before B2B Launch
-1. **Tax Context Defect (`P0/P1`)**: Per [Tax Calculation](../commerce/tax-calculation.md), `order` currently passes `customer_id` into the `customer_group_id` slot and sends `product_categories=[]`. This must be fixed before introducing tax-exempt accounts or differentiated B2B VAT rates.
-2. **2FA Security Gap (`P0`)**: Per [Customer Management](../customer/customer-management.md), `Verify2FACode` is currently a placeholder returning `true`. Enterprise accounts holding credit limits cannot go live until real TOTP verification is enforced.
-3. **Seller Flow Maturity**: Per [Seller / Merchant Review](../../10-appendix/checklists/workflow/seller-merchant-review.md), seller flows `12.1–12.3` are *Partial*, commission is hardcoded at 10% (`P2-59`), automated seller scoring (`P2-76`) is deferred, and `12.4 B2B / Wholesale` is **Not Implemented** (`P2-5`).
+1. **Tax Context Defect (`P1` — Verify Checkout Path)**: `order/internal/biz/checkout/` no longer exists, and `order/internal/biz/order_edit/order_edit.go:706` currently passes `nil` for `customerGroupID` (see [Tax Calculation](../commerce/tax-calculation.md)). Group-based B2B VAT and tax-exempt calculations still require verifying end-to-end propagation of `customer_group_id` and `product_categories`.
+2. **2FA Security Gap (`Resolved in Code`)**: `customer/internal/biz/customer/two_factor.go:176-207` now validates TOTP codes via `validateTOTPCode` with positive and negative unit tests (`two_factor_test.go`). Refresh the stale note in [Customer Management](../customer/customer-management.md).
+3. **Seller Flow Maturity (Deferred with 3P Marketplace)**: Per [Seller / Merchant Review](../../10-appendix/checklists/workflow/seller-merchant-review.md), seller flows `12.1–12.3` are *Partial*, commission is hardcoded at 10% (`P2-59`), automated seller scoring (`P2-76`) is deferred, and `12.4 B2B / Wholesale` is **Not Implemented** (`P2-5`). Because **D1** selects **1P Hybrid**, 3P seller gaps do not block Phase 1 B2B MVP.
 
 ---
 
@@ -70,26 +70,24 @@ The current platform consists of **23 deployable services** (**21 Go microservic
 
 > Risk formula: `Risk Score = Impact (1–5) × (6 − Confidence (1–5))`. Assumptions scoring **≥ 15** must be validated before locking BRDs or Feature Tickets.
 
-| ID | Unverified Assumption | Impact | Confidence | Risk Score | Consequence if False | Validation Path |
-| :---: | :--- | :---: | :---: | :---: | :--- | :--- |
-| **A1** | Target operating model is **1P (Hybrid or Direct)** rather than **Multi-Seller Marketplace**. | 5 | 2 | **20** | Changes order splitting, escrow, M-to-N credit architecture, and increases build cost 2–3×. | Confirm with Product Sponsor / Executive Team. |
-| **A2** | MVP can launch with **Prepaid / Bank Transfer (or Deposit)** before introducing **Net Terms**. | 5 | 2 | **20** | If Net Terms are mandatory at launch, `billing-credit` and credit-risk ops move into Phase 1. | Align with Sales Director & Finance. |
-| **A3** | E-commerce platform **integrates directly with a VN e-Invoice provider** (VNPT/Viettel/MISA) rather than syncing to an **existing ERP**. | 5 | 2 | **20** | Determines system boundary: direct e-Invoice adapter vs ERP order-sync integration. | Review with Chief Accountant & Legal. |
-| **A4** | B2B orders share physical warehouses with B2C (protected via allocation/safety stock). | 4 | 2 | **16** | Risk of large wholesale orders depleting retail stock or delaying fulfillment SLAs. | Validate with Warehouse Operations (WMS). |
-| **A5** | Initial launch vertical does **not** require **Lot/Expiry (FEFO)** or regulated-license gating in MVP. | 4 | 2 | **16** | Regulated verticals (Pharma/Food/Chemicals) require lot/expiry and license checks from Day 1. | Lock priority launch vertical. |
+| ID | Assumption | Impact | Confidence | Risk Score | Status | Mitigation / Basis |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **A1** | Target operating model is **1P Hybrid (B2C + B2B)** rather than **Multi-Seller Marketplace**. | 5 | 5 | **5** | **Locked (D1)** | Ratified 2027-01-02; 3P Marketplace deferred to Phase 3+. |
+| **A2** | MVP launches with **Prepaid / VietQR / Bank Transfer** before introducing **Net Terms**. | 5 | 4 | **10** | **Locked (D4)** | Ratified 2027-01-02; `billing-credit` and Net Terms deferred to Phase 2. |
+| **A3** | Phase 1 uses **interim tax capture / ERP sync** before direct **VN e-Invoice API** integration. | 5 | 4 | **10** | **Locked (D4)** | Ratified 2027-01-02; direct VNPT/Viettel/MISA adapter moves to Phase 2. |
+| **A4** | B2B orders share physical warehouses with B2C (protected via allocation/safety stock). | 4 | 3 | **12** | **Active** | Validate concrete safety-stock percentages with Warehouse Ops before MVP launch. |
+| **A5** | Initial launch vertical uses **single-level integer UOM** without **Lot/Expiry (FEFO)** or license gating. | 4 | 4 | **8** | **Locked (D2)** | Ratified 2027-01-02; revisit only if launch vertical switches to Pharma/Food/Chemicals. |
 
 ---
 
-## ✅ Stakeholder Decision Sign-Off Checklist
+## ✅ Stakeholder Decision Sign-Off Checklist (Ratified 2027-01-02)
 
-Confirm these 5 decisions before advancing to **Event Storming**, **Use Cases**, and **Feature Tickets** for Phase 1:
-
-- [ ] **D1 — Operating Model**: `[ ] Hybrid B2C + B2B (1P)` · `[ ] B2B Direct (1P)` · `[ ] Multi-Seller B2B Marketplace (3P)` *(details in [01](01-operating-models-comparison.md))*
-- [ ] **D2 — Vertical & Selling Units**: Lock primary industry, UOM conversion depth, Lot/Expiry needs, and license checks *(details in [02](02-industry-and-selling-units.md))*
-- [ ] **D3 — MVP Pricing & Negotiation**: `[ ] Tiered/Volume + Tier Price Lists` · `[ ] Include Full RFQ in MVP` *(details in [03](03-pricing-and-negotiation-mvp.md))*
-- [ ] **D4 — Payment, Credit & e-Invoice**: `[ ] Prepaid/VietQR` vs `[ ] Deposit` vs `[ ] Net Terms in MVP`; e-Invoice approach `[ ] Direct API` vs `[ ] ERP Sync` vs `[ ] Interim Export` *(details in [04](04-payment-credit-and-einvoice.md))*
-- [ ] **D5 — Buyer Procurement Model**: `[ ] SMB/Dealers (self-serve)` · `[ ] Mid-Market (1-level approval)` · `[ ] Enterprise (multi-level/cost centers)` *(details in [05](05-buyer-procurement-workflow.md))*
+- [x] **D1 — Operating Model**: **Hybrid B2C + B2B (1P)** for Vietnam; Multi-Seller 3P Marketplace deferred to Phase 3+ *(details in [01](01-operating-models-comparison.md))*
+- [x] **D2 — Vertical & Selling Units**: Single-level integer UOM (`Base UOM` ↔ `Case/Pack`) + MOQ/Step Qty; Lot/Expiry (FEFO) & license gating deferred unless required by a regulated launch vertical *(details in [02](02-industry-and-selling-units.md))*
+- [x] **D3 — MVP Pricing & Negotiation**: **Tiered/Volume Pricing + Tier Price Lists** (Full RFQ deferred to Phase 2) *(details in [03](03-pricing-and-negotiation-mvp.md))*
+- [x] **D4 — Payment, Credit & e-Invoice**: **Prepaid / VietQR / Bank Transfer** + interim tax-info capture / ERP sync (Net Terms & Direct VN e-Invoice API deferred to Phase 2) *(details in [04](04-payment-credit-and-einvoice.md))*
+- [x] **D5 — Buyer Procurement Model**: **SMB / Mid-Market baseline** (`Company Admin` + `Buyer`, Quick Order/CSV/Reorder/PO Number; multi-level approval workflow deferred to Phase 2) *(details in [05](05-buyer-procurement-workflow.md))*
 
 ---
 
-**Related References**: [Seller & Merchant Flow](../../05-workflows/operational-flows/seller-merchant.md) · [Seller / Merchant Review](../../10-appendix/checklists/workflow/seller-merchant-review.md) · [Platform Comparison](../../01-architecture/platform-comparison-wc-shopify-magento.md)
+**Last Updated**: 2027-01-02 · **Owner**: Product & BA Team · **Related References**: [Seller & Merchant Flow](../../05-workflows/operational-flows/seller-merchant.md) · [Seller / Merchant Review](../../10-appendix/checklists/workflow/seller-merchant-review.md) · [Platform Comparison](../../01-architecture/platform-comparison-wc-shopify-magento.md)

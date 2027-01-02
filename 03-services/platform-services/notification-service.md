@@ -9,7 +9,7 @@
 **Version**: v1.2.0  
 **Production Ready**: 100% (Error mapping implemented, all quality gates passing)
 
-> **Related**: Concise operational overview in [operational-services/notification-service.md](../operational-services/notification-service.md).
+> **Canonical Doc**: Platform service reference (duplicate operational summary removed).
 
 ---
 

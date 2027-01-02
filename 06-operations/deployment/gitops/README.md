@@ -267,7 +267,7 @@ argocd app get my-service
 ## 📚 Related Documentation
 
 ### Core Platform
-- [ArgoCD Documentation](../argocd/README.md) - ArgoCD-specific guides
+- [ArgoCD & GitOps Guides](../../../../gitops/docs/README.md) - Canonical ArgoCD bootstrap, sync waves, and troubleshooting
 - [Kubernetes Deployment](../kubernetes/README.md) - K8s deployment patterns
 - [CI/CD Pipeline](../../../07-development/workflows/ci-cd-pipeline.md) - Build and test pipeline
 

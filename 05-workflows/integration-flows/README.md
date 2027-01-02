@@ -298,7 +298,7 @@ graph TB
 **🚧 Planned Features:**
 - **Event Mesh Architecture**: Advanced event routing and transformation
 - **Real-time ML Integration**: Real-time machine learning model serving
-- **Blockchain Integration**: Supply chain transparency and verification
+- **Supply Chain Traceability (Future)**: Provenance tracking evaluation (not implemented)
 - **Edge Computing**: Distributed processing for global scalability
 
 ---
@@ -385,12 +385,12 @@ graph TB
 
 ### **Compliance Metrics**
 - **Security Compliance**: 100% compliance with security standards
-- **Data Privacy**: 100% GDPR compliance
+- **Data Privacy**: GDPR-oriented deletion/consent controls (formal compliance audit pending)
 - **Audit Trail**: 100% of transactions auditable
 - **Regulatory Compliance**: 100% compliance with local regulations
 
 ---
 
-- **Last Updated**: March 2, 2026
+- **Last Updated**: 2027-01-02
 - **Status Source of Truth**: See [SERVICE_INDEX.md](../../SERVICE_INDEX.md) and [GitOps review checklist](../../10-appendix/checklists/gitops/review_checklist.md)
 - **Maintained By**: Platform Integration & Architecture Team

@@ -1,8 +1,8 @@
 # Kubernetes Operations
 
 **Purpose**: Kubernetes cluster management and operations  
-**Last Updated**: 2026-02-03  
-**Status**: ✅ Active - Production cluster management
+**Last Updated**: 2027-01-02
+**Status**: Active — reference guide (`local-k8s` uses `docker-desktop`; GitOps uses `dev`/`production`)
 
 ---
 
@@ -49,7 +49,7 @@ kubectl get services -n production
 
 | Component | Status | Version |
 |-----------|--------|--------|
-| **Kubernetes** | ✅ Active | v1.25+ |
+| **Kubernetes** | Active | v1.29+ |
 | **Nodes** | ✅ Healthy | 3+ nodes |
 | **Storage** | ✅ Available | Persistent volumes |
 | **Networking** | ✅ Active | CNI configured |
@@ -90,7 +90,6 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 - **Documentation**: [Installation Guide](./INSTALLATION.md)
 - **Issues**: GitLab Issues with `kubernetes` label
 - **Help**: #ops-infrastructure channel
-```
 
 ## 📖 References
 

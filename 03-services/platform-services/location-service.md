@@ -10,7 +10,7 @@
 **Production Ready**: 90%  
 **Code Review**: [Location Service Code Review Checklist](../../10-appendix/service-review-checklists/location-review-checklist.md)  
 
-> **Related**: Updated operational overview in [operational-services/location-service.md](../operational-services/location-service.md).
+> **Canonical Doc**: Platform service reference (duplicate operational summary removed).
 
 ---
 

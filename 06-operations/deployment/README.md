@@ -1,9 +1,9 @@
 # 🚀 Deployment Documentation
 
 - **Purpose**: Complete deployment strategy and procedures for the microservices platform
-- **Last Updated**: 2026-02-07
+- **Last Updated**: 2027-01-02
 - **Status**: Active deployment documentation with mixed current and historical sub-sections
-- **GitOps Repository**: [ta-microservices/gitops](https://gitlab.com/ta-microservices/gitops)
+- **GitOps Repository**: [ta-microservices/gitops](../../../gitops/README.md)
 
 ---
 
@@ -14,7 +14,7 @@ This section contains comprehensive documentation for deploying and managing the
 ### 🎯 What You'll Find Here
 
 - **[GitOps Overview](./gitops/)** - Current conceptual docs for Kustomize-based GitOps
-- **[ArgoCD Procedures](./argocd/)** - Legacy/historical ArgoCD procedures kept for migration context
+- **[ArgoCD Procedures](../../../gitops/docs/ARGOCD_BOOTSTRAP.md)** - Pinned ArgoCD bootstrap and reinstall reference
 - **[Kubernetes Operations](./kubernetes/)** - K8s cluster management and operations
 - **[Deployment Guides](./guides/)** - Mixed-reference deployment notes; verify against live GitOps docs before use
 
@@ -23,7 +23,7 @@ This section contains comprehensive documentation for deploying and managing the
 **February 2026**: We migrated from ApplicationSet-based to Kustomize-based GitOps for better environment management and consistency. See [GitOps Migration Guide](../../01-architecture/gitops-migration.md) for complete details.
 
 > [!IMPORTANT]
-> For current operator workflow, use the live GitOps repository docs at [../../../gitops/README.md](../../../gitops/README.md) and the [GitOps review checklist](../../10-appendix/checklists/gitops/review_checklist.md). Treat `./argocd/` and parts of `./guides/` as historical reference unless explicitly verified against the live GitOps repo.
+> For current operator workflow, use the live GitOps repository docs at [../../../gitops/README.md](../../../gitops/README.md) and the [GitOps review checklist](../../10-appendix/checklists/gitops/review_checklist.md). Treat `../../../gitops/docs/ARGOCD_BOOTSTRAP.md` and parts of `./guides/` as historical reference unless explicitly verified against the live GitOps repo.
 
 ---
 
@@ -123,7 +123,7 @@ gitops/
 │       ├── apps/             # Production applications
 │       ├── projects/         # ArgoCD projects
 │       └── resources/        # Prod-specific resources
-├── apps/                     # Application configurations (24 services)
+├── apps/                     # Application configurations (21 Go services + 2 UIs)
 │   ├── {service}/
 │   │   ├── base/             # Base manifests
 │   │   │   ├── deployment.yaml
@@ -141,7 +141,6 @@ gitops/
 │   ├── imagepullsecret/
 │   └── infrastructure-egress/
 └── clusters/                 # Cluster-specific configs
-```
     ├── dev/
     └── production/
 ```
@@ -263,7 +262,7 @@ argocd app get order-service
 - **Migration Guide** - ApplicationSet to Kustomize migration
 
 ### **🔧 ArgoCD Operations**
-- **[ArgoCD Guide](./argocd/ARGOCD_GUIDE.md)** - Comprehensive ArgoCD guide
+- **[ArgoCD Bootstrap Guide](../../../gitops/docs/ARGOCD_BOOTSTRAP.md)** - Pinned ArgoCD bootstrap & reinstall guide
 - **Application Management** - Service deployment procedures
 - **Configuration** - ArgoCD setup and configuration
 - **Troubleshooting** - Common ArgoCD issues
@@ -276,7 +275,7 @@ argocd app get order-service
 - **Security** - RBAC and security policies
 
 ### **📋 Deployment Guides**
-- **[Implementation Checklist](./guides/IMPLEMENTATION_CHECKLIST.md)** - Deployment checklist
+- **[AI Deployment Guide](../../../gitops/docs/AI_DEPLOYMENT_GUIDE.md)** - Operational deployment checklist
 - **Service Configuration** - Service setup procedures
 - **Migration Guides** - System migration procedures
 - **Best Practices** - Deployment best practices
@@ -434,9 +433,9 @@ kubectl describe nodes
 ## 📞 Support & Contacts
 
 ### **Deployment Team**
-- **DevOps Team**: devops@company.com
-- **Platform Engineering**: platform@company.com
-- **Security Team**: security@company.com
+- **DevOps Team**: DevOps Team (`#ops-deployments`)
+- **Platform Engineering**: DevOps Team (`#ops-deployments`)
+- **Security Team**: DevOps Team (`#ops-deployments`)
 
 ### **Communication Channels**
 - **Deployments**: #ops-deployments
@@ -477,7 +476,7 @@ kubectl describe nodes
 
 ---
 
-**Last Updated**: 2026-03-02  
+**Last Updated**: 2027-01-02  
 **Review Cycle**: Monthly deployment review  
 **Maintained By**: DevOps & Platform Engineering Teams  
-**GitOps Repository**: [ta-microservices/gitops](https://gitlab.com/ta-microservices/gitops)
+**GitOps Repository**: [ta-microservices/gitops](../../../gitops/README.md)

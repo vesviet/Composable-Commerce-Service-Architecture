@@ -9,7 +9,7 @@
 **Service Type**: Operational
 **Status**: Active - Production Ready
 
-> **Related**: Concise operational summary in [operational-services/analytics-service.md](../operational-services/analytics-service.md).
+> **Canonical Doc**: Platform service reference (duplicate operational summary removed).
 
 ## Overview
 

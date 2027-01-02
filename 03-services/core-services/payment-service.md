@@ -1,15 +1,15 @@
 # 💳 Payment Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8005/9005
 
 **Service Name**: Payment Service  
-**Version**: v1.3.1  
-**Review Status**: ✅ **COMPLETED** - Production Ready  
-**Production Ready**: ✅ 100%  
-**PCI DSS Compliance**: ✅ Level 1 Certified  
+**Version**: v1.4.0  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
+**Security Posture**: PCI DSS-oriented design (gateway tokenization; no PAN/CVV stored)  
+**Audit Status**: Formal QSA certification not performed  
 
 ---
 
@@ -35,10 +35,10 @@
 
 ## 🎯 Overview
 
-Payment Service is a **mission-critical service** that handles all payment processing for the e-commerce platform. It ensures PCI DSS Level 1 compliance and supports multiple payment gateways with advanced security features.
+Payment Service is a **mission-critical service** that handles payment processing for the e-commerce platform. It follows PCI DSS-oriented practices (gateway tokenization, no card PAN/CVV storage, encrypted transport) across multiple payment gateways.
 
 ### Core Capabilities
-- **🔐 PCI DSS Compliance**: Level 1 certified with tokenization and encryption
+- **🔐 Tokenized Security Design**: Gateway tokenization and encryption (formal PCI DSS QSA certification not yet performed)
 - **💳 Multi-Gateway Support**: Stripe, PayPal, VNPay, MoMo integration
 - **🔄 Payment Lifecycle**: Authorization → Capture → Settlement workflow
 - **💰 Refund Management**: Full/partial refunds with dispute handling
@@ -49,7 +49,7 @@ Payment Service is a **mission-critical service** that handles all payment proce
 
 ### Business Value
 - **Revenue Protection**: Secure payment processing with fraud prevention
-- **Compliance**: PCI DSS certification for regulatory requirements
+- **Security Alignment**: Tokenization-first design reduces cardholder-data scope for future PCI DSS assessment
 - **Flexibility**: Multiple payment options increase conversion rates
 - **Reliability**: Redundant gateway support and failover mechanisms
 - **Analytics**: Payment analytics for business intelligence

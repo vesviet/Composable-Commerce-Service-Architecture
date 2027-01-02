@@ -11,7 +11,7 @@
 ### **🚀 Deployment & Infrastructure**
 - **[Deployment Overview](deployment/)** - Complete deployment strategy and procedures
 - **[GitOps Strategy](deployment/gitops/)** - Kustomize-based GitOps with ArgoCD
-- **[ArgoCD Operations](deployment/argocd/)** - ArgoCD deployment procedures
+- **[ArgoCD Bootstrap (gitops)](../../gitops/docs/ARGOCD_BOOTSTRAP.md)** - ArgoCD deployment procedures
 - **[Kubernetes Management](deployment/kubernetes/)** - K8s setup and configuration
 - **[Deployment Guides](deployment/guides/)** - Step-by-step deployment procedures
 
@@ -19,9 +19,8 @@
 
 ### **📊 Monitoring & Observability**
 - **[Monitoring Overview](monitoring/)** - Complete observability strategy
-- **[Metrics Collection](monitoring/MONITORING_ARCHITECTURE.md)** - Prometheus metrics and dashboards
+- **[Metrics & Architecture](monitoring/MONITORING_ARCHITECTURE.md)** - Prometheus metrics, dashboards, and observability stack design
 - **[Alerting Strategy](monitoring/ALERTING.md)** - Alert rules and notification channels
-- **[Monitoring Architecture](monitoring/MONITORING_ARCHITECTURE.md)** - Observability stack design
 
 ### **🔒 Security Operations**
 - **[Security Overview](security/)** - Comprehensive security operations framework
@@ -152,9 +151,9 @@
 
 ### **📞 Emergency Contacts**
 - **On-Call DevOps**: Check PagerDuty schedule
-- **Security Team**: security@company.com
-- **Platform Engineering**: platform@company.com
-- **Incident Commander**: incident@company.com
+- **Security Team**: `#security-incidents`
+- **Platform Engineering**: `#platform-engineering`
+- **Incident Commander**: `#ops-critical-alerts`
 
 ---
 
@@ -163,8 +162,8 @@
 ### **🚨 On-Call Rotation**
 - **Primary DevOps**: Check PagerDuty schedule
 - **Secondary SRE**: Check PagerDuty schedule
-- **Security On-Call**: security-oncall@company.com
-- **Escalation Manager**: platform-manager@company.com
+- **Security On-Call**: `#security-incidents`
+- **Escalation Manager**: Platform Engineering Lead (`#ops-critical-alerts`)
 
 ### **💬 Communication Channels**
 - **Critical Incidents**: #ops-critical-alerts
@@ -175,7 +174,7 @@
 
 ---
 
-**Last Updated**: March 2, 2026  
+**Last Updated**: 2027-01-02  
 **Review Cycle**: Monthly operations review  
 **Maintained By**: DevOps, SRE & Platform Engineering Teams  
 **GitOps Repository**: [ta-microservices/gitops](https://gitlab.com/ta-microservices/gitops)

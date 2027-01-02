@@ -288,5 +288,5 @@ Multi-carrier shipping and delivery tracking workflow covering carrier selection
 
 - [Shipping Service Documentation](../../03-services/core-services/shipping-service.md)
 - [Fulfillment Service Integration](../../03-services/core-services/fulfillment-service.md)
-- [Location Service Integration](../../03-services/operational-services/location-service.md)
+- [Location Service Integration](../../03-services/platform-services/location-service.md)
 - [Shipping API Specification](../../04-apis/openapi/shipping.openapi.yaml)

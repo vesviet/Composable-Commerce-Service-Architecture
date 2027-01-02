@@ -10,6 +10,12 @@
 
 ---
 
+## Product Positioning (What This Platform Is / Is Not)
+
+- **Target Model (1P Hybrid)**: First-party **Hybrid B2C + B2B Wholesale** composable commerce platform designed for the **Vietnam market** (VND, VNPay, MoMo, Bank Transfer, COD, GHN, Grab).
+- **Current Maturity**: All 21 Go services and 2 frontends are **`Feature-Complete (Dev)`** — active GitOps scope is `dev` only (no `staging` environment; formal production hardening and security audits are pending).
+- **Out of Current Scope**: Multi-seller **3P Marketplace** (Seller KYC, Split-Order, dynamic commission matrix, M-to-N credit) is explicitly **deferred to Phase 3+**; formal regulatory certifications (PCI DSS, ISO, SOC 2) have **not** been audited.
+
 ## Current Status And Sources Of Truth
 
 - **Service maturity, ports, versions**: [SERVICE_INDEX.md](SERVICE_INDEX.md)
@@ -34,7 +40,7 @@ This README is the platform overview. When maturity or deployment status in othe
 | **Dynamic Pricing** | Rule-based pricing, promotions, coupons, BOGO, tiered discounts |
 | **Real-Time Analytics** | Revenue, orders, fulfillment, shipping, customer cohort metrics (event-based) |
 | **Intelligent Search** | Full-text + faceted search with Elasticsearch, autocomplete, analytics |
-| **Enterprise Security** | JWT + OAuth2 + MFA, rate limiting, audit logging, PCI DSS compliance |
+| **Enterprise Security** | JWT (HS256) + OAuth2 + TOTP MFA, rate limiting, audit logging, PCI DSS-oriented gateway tokenization (no PAN stored; formal QSA audit pending) |
 
 ### Design Principles
 - **Independent scaling** — each service scales separately (e.g., 10× Order during peak, 1× Analytics)
@@ -51,13 +57,13 @@ Off-the-shelf platforms (Shopify, WooCommerce, Magento) get you started fast —
 | Challenge | Off-the-Shelf | This Platform |
 |-----------|--------------|---------------|
 | **Vietnam payment gateways** (VNPay, MoMo) | Third-party plugins, unreliable | Native integration, circuit breaker, failover |
-| **Multi-warehouse + WMS** | Basic or enterprise-only ($125K+/yr Magento) | Built-in: bin location, batch picking, stock reservation |
+| **Multi-warehouse + WMS** | Basic or enterprise-only (licensing varies) | Built-in: bin location, batch picking, stock reservation |
 | **Peak traffic** (e.g., flash sale) | Scale entire monolith 10× | Scale only Order + Payment 10×, rest unchanged |
-| **Transaction fees** | Shopify: 0.5–2% per transaction | $0 — no platform fees |
-| **Data ownership** | Shopify holds your data | Self-hosted, full control |
+| **Transaction fees** | SaaS plans may add platform fees | No platform license fee *(gateway MDR & infra costs still apply)* |
+| **Data ownership** | SaaS provider holds your data | Self-hosted, full control |
 | **Event reliability** | Webhooks can miss, hooks are synchronous | Transactional outbox + async PubSub + DLQ |
 
-> **Bottom line**: This platform delivers what **Magento Enterprise charges $200K+/year** for — payment saga, event-driven architecture, multi-warehouse WMS, fraud detection — with **zero license fees** and **full source ownership**.
+> **TCO Note**: Self-hosted ownership eliminates SaaS/enterprise licensing fees, but **does not mean zero cost** — budget for Kubernetes infrastructure, payment gateway transaction fees (VNPay/MoMo/Stripe), observability, and dedicated Go/DevOps engineering maintenance.
 
 📄 [Full comparison: Composable Commerce Platform vs Shopify vs WooCommerce vs Magento](01-architecture/platform-comparison-wc-shopify-magento.md)
 
@@ -141,7 +147,7 @@ graph TD
 | **Search** | Elasticsearch 8.11+ |
 | **Messaging** | Dapr PubSub (Redis Streams) |
 | **API** | gRPC (internal) + REST via gRPC-Gateway (external) |
-| **Deploy** | Docker · Kubernetes (k3d) · ArgoCD (GitOps) |
+| **Deploy** | Docker · Kubernetes (`local-k8s` on `docker-desktop`; `gitops` on `dev`/`production`) · ArgoCD (GitOps) |
 | **Observability** | Prometheus · Grafana · OpenTelemetry (OTLP / Jaeger) |
 | **Shared Library** | `common` v1.39.0 — outbox, idempotency, health, config, Redis ACL/TLS/`utils/rediskey`, PgBouncer `PreferSimpleProtocol`, JWT key rotation, circuit breaker |
 
@@ -182,7 +188,7 @@ make api            # Generate proto code
 |---------|----------|
 | [**Service Index**](SERVICE_INDEX.md) | All 23 services (21 Go + 2 frontends) — ports, domains, versions, architecture patterns |
 | [**Codebase Index**](CODEBASE_INDEX.md) | All workspace repositories, entrypoints, and architectural patterns |
-| [**Agent Skills Index**](MICROSERVICES_AGENT_SKILLS_INDEX.md) | Global pack (`v5.10.0`) + 23 workspace skills & 7 workflows (`.agent/`) |
+| [**Agent Skills Index**](MICROSERVICES_AGENT_SKILLS_INDEX.md) | Vendored pack (`v5.11.0`, 193 skills) / Global pack (`v5.11.1`, 195 skills) + `.agent/` workspace skills |
 | [**Architecture**](01-architecture/) | System design, event flows, data architecture |
 | [**Business Domains**](02-business-domains/) | DDD bounded contexts and domain models |
 | [**Service Docs**](03-services/) | Per-service implementation details |
@@ -209,4 +215,4 @@ make api            # Generate proto code
 
 ---
 
-*Last Updated: 2026-11-23 · Platform Team*
+*Last Updated: 2027-01-02 · Platform Team*

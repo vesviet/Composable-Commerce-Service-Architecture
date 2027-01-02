@@ -1,8 +1,8 @@
 # 🔧 Operations Runbooks
 
 **Purpose**: Comprehensive runbooks for incident response and system operations  
-**Last Updated**: 2026-03-02  
-**Status**: ✅ Active - 18 service runbooks available
+**Last Updated**: 2027-01-02  
+**Status**: Active — 17 runbook files (`16` service runbooks + `1` search event-processing runbook)
 
 ---
 
@@ -42,23 +42,23 @@ This section contains comprehensive runbooks for managing and troubleshooting th
 #### **Core Infrastructure**
 | Service | Port | Health Check | Status | Runbook |
 |---------|------|--------------|--------|---------|
-| **Gateway** | 8080 | `GET /health` | ✅ | [gateway-runbook.md](./sre-runbooks/gateway-runbook.md) |
+| **Gateway** | 80 (HTTP-only) | `GET /health` | ✅ | [gateway-runbook.md](./sre-runbooks/gateway-runbook.md) |
 | **Auth Service** | 8000, 9000 | `GET /health` | ✅ | [auth-service-runbook.md](./sre-runbooks/auth-service-runbook.md) |
 
 #### **Business Services**
 | Service | Port | Health Check | Status | Runbook |
 |---------|------|--------------|--------|---------|
 | **Order Service** | 8004, 9004 | `GET /health` | ✅ | [order-service-runbook.md](./sre-runbooks/order-service-runbook.md) |
-| **Customer Service** | 8007, 9007 | `GET /health` | ✅ | [customer-service-runbook.md](./sre-runbooks/customer-service-runbook.md) |
+| **Customer Service** | 8003, 9003 | `GET /health` | ✅ | [customer-service-runbook.md](./sre-runbooks/customer-service-runbook.md) |
 | **Catalog Service** | 8015, 9015 | `GET /api/v1/catalog/health` | ✅ | [catalog-service-runbook.md](./sre-runbooks/catalog-service-runbook.md) |
 | **Payment Service** | 8005, 9005 | `GET /api/v1/payments/health` | ✅ | [payment-service-runbook.md](./sre-runbooks/payment-service-runbook.md) |
 
 #### **Operational Services**
 | Service | Port | Health Check | Status | Runbook |
 |---------|------|--------------|--------|---------|
-| **Warehouse Service** | 8008, 9008 | `GET /health` | ✅ | [warehouse-service-runbook.md](./sre-runbooks/warehouse-service-runbook.md) |
-| **Fulfillment Service** | 8010, 9010 | `GET /health` | ✅ | [fulfillment-service-runbook.md](./sre-runbooks/fulfillment-service-runbook.md) |
-| **Shipping Service** | 8006, 9006 | `GET /health` | ✅ | [shipping-service-runbook.md](./sre-runbooks/shipping-service-runbook.md) |
+| **Warehouse Service** | 8006, 9006 | `GET /health` | ✅ | [warehouse-service-runbook.md](./sre-runbooks/warehouse-service-runbook.md) |
+| **Fulfillment Service** | 8008, 9008 | `GET /health` | ✅ | [fulfillment-service-runbook.md](./sre-runbooks/fulfillment-service-runbook.md) |
+| **Shipping Service** | 8012, 9012 | `GET /health` | ✅ | [shipping-service-runbook.md](./sre-runbooks/shipping-service-runbook.md) |
 | **Notification Service** | 8009, 9009 | `GET /health` | ✅ | [notification-service-runbook.md](./sre-runbooks/notification-service-runbook.md) |
 
 ---
@@ -148,15 +148,15 @@ kubectl exec -it POD -- ping EXTERNAL-SERVICE
 
 ### **🚨 Critical Incidents**
 - **On-Call Engineer**: Check PagerDuty schedule
-- **Incident Commander**: incident-commander@company.com
-- **Platform Team**: platform-team@company.com
-- **SRE Team**: sre@company.com
+- **Incident Commander**: `#incidents`
+- **Platform Team**: `#platform-engineering`
+- **SRE Team**: `#ops-critical-alerts`
 
 ### **🔧 Technical Support**
-- **Database Admin**: dba@company.com
-- **Network Team**: network-team@company.com
-- **Security Team**: security@company.com
-- **DevOps Team**: devops@company.com
+- **Database Admin**: Database Engineering (`#ops-general`)
+- **Network Team**: Infrastructure Team (`#ops-infrastructure`)
+- **Security Team**: `#security-incidents`
+- **DevOps Team**: `#ops-deployments`
 
 ### **📞 Communication Channels**
 - **Incidents**: #incidents (Slack)
@@ -328,7 +328,7 @@ kubectl exec -it REDIS-POD -- redis-cli MONITOR
 
 ---
 
-**Last Updated**: 2026-03-02  
+**Last Updated**: 2027-01-02  
 **Review Cycle**: Monthly  
 **Maintained By**: SRE & Platform Engineering Teams  
-**Total Runbooks**: 18 service runbooks + incident response procedures
+**Total Runbooks**: 17 runbook files (`16` service + `1` search event-processing) + incident response procedures
