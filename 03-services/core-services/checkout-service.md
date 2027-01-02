@@ -1,14 +1,13 @@
 # 🛒 Checkout Service - Complete Documentation
 
 > **Owner**: Core Team
-> **Last Updated**: 2026-11-23
+> **Last Updated**: 2027-01-02
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)
 > **Ports**: HTTP `8010` | gRPC `9010`
 
 **Service Name**: Checkout Service
-**Version**: v1.6.1
-**Review Status**: ✅ Reviewed
-**Production Ready**: 100%
+**Version**: v1.7.1
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 ---
 
@@ -435,7 +434,7 @@ cd ../worker && wire       # Regenerate Wire (worker)
 
 ---
 
-**Service Status**: 🟢 Production Ready
+**Service Status**: 🟡 `Feature-Complete (Dev)`
 **Last Code Review**: 2026-02-24
 **Critical Issues (P0)**: 0
 **High Issues (P1)**: 0 (all fixed in v1.3.5)

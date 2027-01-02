@@ -1,15 +1,15 @@
 # ADR-009: Kubernetes Deployment Strategy (ArgoCD + Kustomize)
 
-**Date:** 2026-02-03 (Updated: 2026-02-07)  
+**Date:** 2026-02-03 (Updated: 2027-01-02)  
 **Status:** Accepted  
 **Deciders:** Platform Team, SRE Team, Architecture Team
 
 ## Context
 
-With 24 deployable microservices across multiple environments, we need:
+With 23 deployable microservices (21 Go backends + 2 frontends) across environments, we need:
 - GitOps-based deployment for consistency and reliability
-- Local development environment that mirrors production
-- Multi-environment support (local, dev, staging, production)
+- Local development environment on Docker Desktop Kubernetes (`local-k8s/`)
+- Multi-environment support (local `docker-desktop`, `dev`; no `staging` environment yet; `production` pending staging/security gates)
 - Automated deployment rollbacks
 - Proper resource management and monitoring
 - Integration with our existing GitLab CI/CD pipelines
@@ -24,15 +24,15 @@ We evaluated several deployment strategies:
 
 ## Decision
 
-We will use **ArgoCD for GitOps deployments** with **Kustomize for configuration management** and **K3d for local development**.
+We will use **ArgoCD for GitOps deployments** with **Kustomize for configuration management** and **Docker Desktop Kubernetes (`local-k8s/`) for local development**.
 
 ### Architecture Components:
 1. **ArgoCD**: GitOps operator for automated deployments
 2. **Kustomize**: Declarative configuration with base/overlays pattern
-3. **K3d**: Lightweight Kubernetes for local development
+3. **Docker Desktop Kubernetes (`local-k8s/`)**: Self-contained Slice 3 local cluster (`14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler + metrics-server`, `13,140 Mi` / `82.7%` memory limits)
 4. **GitOps Repository**: Dedicated `gitops/` repository with Kubernetes manifests
 5. **Sync Waves**: Ordered deployment with dependency management
-6. **Environment Promotion**: Automated promotion through environments
+6. **Environment Promotion**: Automated promotion to `dev`; manual gate required for `production` (no `staging` environment provisioned yet)
 
 ### Deployment Flow:
 ```
@@ -40,10 +40,10 @@ GitLab CI → Build Docker Image → Update GitOps Repo → ArgoCD Detects → K
 ```
 
 ### Environment Strategy:
-- **Local**: K3d cluster with Tilt for hot reload
-- **Development**: Shared Kubernetes cluster with ArgoCD auto-sync
-- **Staging**: Production-like cluster with full monitoring
-- **Production**: Production cluster with manual approval and high availability
+- **Local**: Docker Desktop Kubernetes (`local-k8s/`, Slice 3 stack, isolated from `gitops/`)
+- **Development**: Shared Kubernetes cluster with ArgoCD auto-sync (`dev` overlay active scope)
+- **Staging**: Not provisioned yet (CI routes `staging` branch to `staging` overlay once created)
+- **Production**: Production manifests with manual CI promotion gate (`when: manual`, `allow_failure: false`) pending staging and security audits
 
 ### GitOps Repository Structure:
 ```
@@ -59,7 +59,7 @@ gitops/
 │       ├── apps/             # Production applications
 │       ├── projects/         # ArgoCD projects
 │       └── resources/        # Prod-specific resources
-├── apps/                     # Application configurations (24 services)
+├── apps/                     # Application configurations (23 services)
 │   ├── {service}/
 │   │   ├── base/             # Base manifests
 │   │   │   ├── deployment.yaml
@@ -120,10 +120,10 @@ Total Deployment Time: 35-45 minutes
 - ✅ **Automation**: Fully automated deployment pipeline
 - ✅ **Consistency**: Same deployment process across environments
 - ✅ **Rollback**: Easy rollback via Git revert
-- ✅ **Local Dev**: K3d provides production-like local environment
+- ✅ **Local Dev**: Docker Desktop `local-k8s/` provides an isolated Kubernetes Slice 3 environment
 - ✅ **Monitoring**: Built-in deployment monitoring and health checks
 - ✅ **Declarative**: Kustomize provides clear, declarative configuration
-- ✅ **Environment Separation**: Clear dev/staging/production separation
+- ✅ **Environment Separation**: Clear `dev`/`production` overlay separation (with `staging` planned)
 - ✅ **Reusable Components**: Shared configuration reduces duplication
 - ✅ **Native K8s**: No additional templating language to learn
 
@@ -187,10 +187,9 @@ Total Deployment Time: 35-45 minutes
 - Validate Kustomize builds before committing
 
 ### Local Development:
-- Use K3d for local Kubernetes cluster
-- Use Tilt for hot reload during development
-- Mirror production configuration in local environment
-- Test Kustomize builds locally before pushing
+- Use Docker Desktop Kubernetes (`local-k8s/`) for the isolated Slice 3 stack
+- Use `local-k8s/scripts/sync-gateway-configmap.sh` to keep gateway routes synced with `gateway/configs/gateway.yaml`
+- Validate Kustomize builds locally (`kubectl kustomize`) before committing
 
 ### Security:
 - Implement proper secrets management (External Secrets Operator)
@@ -211,7 +210,7 @@ Total Deployment Time: 35-45 minutes
 - **To**: Kustomize-based GitOps in dedicated `gitops/` repository
 - **Reason**: Better environment management, consistency, and scalability
 - **Status**: ✅ Completed
-- **Services Migrated**: 24 deployable services
+- **Services Migrated**: 23 deployable services (21 Go backends + 2 frontends)
 - **Documentation**: See [GitOps Migration Guide](../01-architecture/gitops-migration.md)
 
 ### Key Changes:
@@ -234,7 +233,7 @@ Total Deployment Time: 35-45 minutes
 
 ---
 
-**Last Updated**: February 7, 2026  
+**Last Updated**: 2027-01-02  
 **Migration Status**: ✅ Completed (February 2026)  
 **Active Repository**: `gitops/` (Kustomize-based)  
 **Legacy Repository**: `argocd/` (deprecated)

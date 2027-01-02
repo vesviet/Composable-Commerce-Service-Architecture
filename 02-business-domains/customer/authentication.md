@@ -68,7 +68,8 @@ sequenceDiagram
 
 ## ⚠️ Failure Modes & Mitigations
 - Auth Service unavailable → Gateway can still validate JWT locally (using cache). For flows requiring stronger verification, Gateway can fallback to Auth Service validation via HTTP (see `ValidateTokenWithAuthService`).
-- Redis/blacklist unavailable → currently Gateway uses **fail-open** for blacklist check: if blacklist check fails, it still continues to validate JWT and allows the request through. Need to monitor metric `JWTBlacklistChecks{error}` and alert when increasing.
+- Redis/blacklist unavailable → Gateway **fails closed** for the JWT blacklist check (`gateway/internal/router/utils/jwt_validator_wrapper.go:179-183`), rejecting requests when Redis blacklist status cannot be verified. Monitor metric `JWTBlacklistChecks{error}` and alert on spikes.
+- Trust boundary (Wave 1) → Gateway signs identity headers (`X-User-ID`, `X-User-Roles`, `X-Gateway-Validated`) with HMAC-SHA256 (`X-Gateway-Signature` + `X-Gateway-Timestamp`, `common/middleware/gateway_signature.go`, gated by `GATEWAY_HMAC_SECRET`), reinforced by `gitops/apps/gateway/base/networkpolicy.yaml`. Service-mesh mTLS and RS256 JWKS verification are deferred to Wave 3.
 - Refresh rotation revoke fails → **fail-closed** (test exists `FailClosedWhenRotationRevokeFails`); refresh request will fail if unable to revoke old token.
 
 ---
@@ -88,4 +89,4 @@ sequenceDiagram
 
 ---
 
-_Last updated: 2026-01-18_
+_Last updated: 2027-01-02_

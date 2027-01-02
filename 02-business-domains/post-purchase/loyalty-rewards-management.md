@@ -1,9 +1,9 @@
 # Loyalty & Rewards Customer Journey
 
-**Version**: 1.0  
-**Last Updated**: 2026-01-31  
+**Version**: 1.1  
+**Last Updated**: 2027-01-02  
 **Category**: Customer Journey  
-**Status**: Active
+**Status**: Active (Storefront UI hidden behind `NEXT_PUBLIC_ENABLE_LOYALTY=false` until Slice 4B)
 
 ## Overview
 
@@ -147,10 +147,10 @@ Complete customer loyalty and rewards journey covering account creation, points 
 #### Error Scenario 2: Reward Redemption Failure & Checkout Saga Compensation
 **Trigger**: Reward redemption fails due to system error, OR the downstream Checkout process fails after points were successfully deducted.
 **Impact**: Customer loses earned rewards without receiving the order.
-**Resolution [P1 FIX - Distributed Transaction Saga]**:
-1. Reward deduction must be integrated into the Checkout **Saga Pattern**.
-2. If Checkout fails later in the flow (e.g., Payment Capture fails), the Checkout Orchestrator publishes a `checkout.failed` event.
-3. The Loyalty Service MUST subscribe to `checkout.failed` and execute a **Compensating Transaction** to refund/restore the deducted points.
+**Resolution (Saga Compensation)**:
+1. Reward deduction must be integrated into the Checkout Saga flow.
+2. If Checkout fails later in the flow (e.g., payment capture fails), the Checkout orchestrator publishes a `checkout.failed` event.
+3. The Loyalty Service subscribes to `checkout.failed` to execute a compensating transaction restoring deducted points.
 4. Log redemption failure/compensation details.
 5. Notify customer of status and resolution.
 
@@ -166,23 +166,25 @@ Complete customer loyalty and rewards journey covering account creation, points 
 
 ## Business Rules
 
-### Points Earning Rules
-- **Purchase Points**: 1 point per ₫1,000 spent (base rate)
+### Locked Business Rules (Wave 1)
+- **Purchase Points**: **`1 point per 1,000 VND`** net subtotal (base rate; excludes shipping/tax)
 - **Tier Multipliers**: Bronze 1x, Silver 1.2x, Gold 1.5x, Platinum 2x
 - **Category Bonuses**: Electronics 2x, Fashion 1.5x, Books 1.2x
 - **Welcome Bonus**: 500 points for new account creation
 - **Referral Bonus**: 1,000 points for successful referral
+- **Return Clawback**: Non-looping clawback on partial/full returns (does not NACK-loop forever when balance is insufficient)
+- **UI Rollout Gate**: Storefront loyalty redemption widget stays hidden behind `NEXT_PUBLIC_ENABLE_LOYALTY=false` until Slice 4B
 
 ### Tier Progression Rules
-- **Bronze**: Default tier (₫0+ spent)
-- **Silver**: ₫5,000,000+ spent in 12 months
-- **Gold**: ₫15,000,000+ spent in 12 months
-- **Platinum**: ₫50,000,000+ spent in 12 months
+- **Bronze**: Default tier (`0+` VND rolling 12-month spend)
+- **Silver**: `5,000,000+` VND rolling 12-month spend
+- **Gold**: `15,000,000+` VND rolling 12-month spend
+- **Platinum**: `50,000,000+` VND rolling 12-month spend
 - **Tier Benefits**: Exclusive discounts, early access, free shipping
 
 ### Redemption Rules
 - **Minimum Redemption**: 100 points minimum
-- **Expiration Period**: Points expire after 24 months
+- **Expiration Period**: Points expire after **24 months**
 - **Redemption Limits**: Maximum 50% of order value in points
 - **Reward Categories**: Discounts, free products, exclusive experiences
 - **Transfer Restrictions**: Points cannot be transferred between accounts

@@ -1,13 +1,13 @@
 # 🗺️ Location Service - Geographic Data & Delivery Zones
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8007/9007
 
 **Service Name**: Location Service  
-**Version**: v1.1.1  
-**Production Ready**: 90%  
+**Version**: v1.2.0 (+1)  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
 **Code Review**: [Location Service Code Review Checklist](../../10-appendix/service-review-checklists/location-review-checklist.md)  
 
 > **Canonical Doc**: Platform service reference (duplicate operational summary removed).
@@ -481,7 +481,7 @@ delivery:
 
 ---
 
-- **Service Status**: Production Ready (90%)
+- **Service Status**: 🟡 `Feature-Complete (Dev)`
 - **Critical Path**: Location tree management and address validation
 - **Performance Target**: <50ms location lookup (with cache), <200ms tree queries
 - **Data Coverage**: Vietnam complete (64 provinces, 705 districts, 11,000+ wards)

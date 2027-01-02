@@ -1,6 +1,6 @@
 # ADR-017: Common Library Architecture
 
-**Date:** 2026-02-03  
+**Date:** 2026-02-03 (Updated: 2027-01-02)  
 **Status:** Accepted  
 **Deciders:** Architecture Team, Development Team, Platform Team
 
@@ -66,9 +66,11 @@ common/
 
 ### Integration Pattern:
 ```go
-// Service go.mod
-require gitlab.com/ta-microservices/common v1.9.5
+// Service go.mod (v1.41.0)
+require gitlab.com/ta-microservices/common v1.41.0
 ```
+
+> **Current Rollout Status**: `common@v1.41.0` adds `middleware/gateway_signature.go`, S3 `UploadPresigner` and extended `S3Config` fields, and single-canary circuit breaker (`MaxRequests: 1`). Consumers using these APIs (`user`, `order`, `checkout`, `catalog`, `gateway`) pin `v1.41.0`.
 
 ### Development Workflow:
 1. **Development**: Make changes in common module

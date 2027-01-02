@@ -1,14 +1,13 @@
 # 📦 Shipping Service - Carrier Integrations & Logistics
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8012/9012
 
 **Service Name**: Shipping Service
-**Version**: v1.3.1
-**Review Status**: ✅ **COMPLETED** - Production Ready
-**Production Ready**: ✅ 100%  
+**Version**: v1.4.1
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 ---
 
@@ -485,7 +484,7 @@ shipping_rules:
 
 ---
 
-- **Service Status**: Production Ready (90%)
+- **Service Status**: 🟡 `Feature-Complete (Dev)`
 - **Critical Path**: Shipping rate calculation and booking
 - **Performance Target**: <2 seconds rate calculation, <5 seconds booking
 - **Security**: JWT authentication enabled

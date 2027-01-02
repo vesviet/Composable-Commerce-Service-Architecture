@@ -6,7 +6,7 @@
 > **Ports**: 8005/9005
 
 **Service Name**: Payment Service  
-**Version**: v1.4.0  
+**Version**: v1.4.1  
 **Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
 **Security Posture**: PCI DSS-oriented design (gateway tokenization; no PAN/CVV stored)  
 **Audit Status**: Formal QSA certification not performed  

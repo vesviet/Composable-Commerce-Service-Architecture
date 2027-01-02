@@ -149,7 +149,7 @@ graph TD
 | **API** | gRPC (internal) + REST via gRPC-Gateway (external) |
 | **Deploy** | Docker · Kubernetes (`local-k8s` on `docker-desktop`; `gitops` on `dev`/`production`) · ArgoCD (GitOps) |
 | **Observability** | Prometheus · Grafana · OpenTelemetry (OTLP / Jaeger) |
-| **Shared Library** | `common` v1.39.0 — outbox, idempotency, health, config, Redis ACL/TLS/`utils/rediskey`, PgBouncer `PreferSimpleProtocol`, JWT key rotation, circuit breaker |
+| **Shared Library** | `common` v1.40.0 baseline (`12/21` on `v1.40.0`, `9/21` on `v1.39.0`; Wave 0/1 queued for `v1.40.1`) — outbox, idempotency, health, config, Redis ACL/TLS/`utils/rediskey`, PgBouncer `PreferSimpleProtocol`, JWT key rotation, circuit breaker, `gateway_signature.go` |
 
 ---
 
@@ -209,9 +209,9 @@ make api            # Generate proto code
 
 | Pattern | Purpose | Used By |
 |---------|---------|---------|
-| **Transactional Outbox** | Reliable event publishing (DB + event in single transaction) | 18/21 Go services (all except Gateway, Analytics, Search) |
-| **Event Idempotency** | Deduplicate events with `event_idempotency` table | 18/21 Go services (all except Auth, User, Location) |
-| **Dead Letter Queue** | Failed event processing → DLQ for manual review | 17/21 Go services (all except Auth, User, Location, Common Ops) |
+| **Transactional Outbox** | Reliable event publishing (DB + event in single transaction) | 17/21 Go services (SQL table) |
+| **Event Idempotency** | Deduplicate events with `event_idempotency` / `processed_events` table | 10/21 Go services (SQL table) |
+| **Dead Letter Queue** | Failed event processing → DLQ for manual review | 3/21 SQL DLQ tables (`analytics`, `review`, `notification`) + 2 `failed_events` (`order`, `search`) |
 | **Circuit Breaker** | Prevent cascade failures on downstream service outages | Analytics (PG writes), Gateway |
 | **Saga / Compensation** | Distributed transactions with rollback on failure | Checkout → Order → Payment → Warehouse |
 | **CQRS** | Separate read/write paths for performance | Search (read-optimized Elasticsearch) |

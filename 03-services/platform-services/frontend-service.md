@@ -1,14 +1,13 @@
 # 🌐 Frontend Services - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 3000 (Customer Frontend) / 3001 (Admin Dashboard)
 
 **Services**: Admin Dashboard & Customer Frontend  
-**Version**: v1.1.0 (Frontend — Next.js 16 + React 19) · v1.0.0 (Admin — React 19 + Vite)  
-**Review Status**: 🟡 In Progress (Both services need completion)  
-**Production Ready**: 70% (Admin: 75%, Customer: 70%)  
+**Version**: v1.1.0 (+9) (Frontend — Next.js 16 + React 19) · v1.0.0 (+10) (Admin — React 19 + Vite)  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
 
 ---
 

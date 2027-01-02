@@ -1,13 +1,13 @@
 # 📧 Notification Service - Multi-Channel Messaging
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8009/9009
 
 **Service Name**: Notification Service  
-**Version**: v1.2.0  
-**Production Ready**: 100% (Error mapping implemented, all quality gates passing)
+**Version**: v1.3.0 (+1)  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 > **Canonical Doc**: Platform service reference (duplicate operational summary removed).
 
@@ -472,7 +472,7 @@ delivery:
 
 ---
 
-- **Service Status**: Production Ready (100%)
+- **Service Status**: 🟡 `Feature-Complete (Dev)`
 - **Critical Path**: Order confirmations and shipping notifications
 - **Performance Target**: <5 seconds first delivery, 95% delivery rate
 - **Channel Support**: Email, SMS, Push, Telegram, and in-app notifications
@@ -576,7 +576,7 @@ delivery:
 
 ---
 
-- **Service Status**: Production Ready (90%)
+- **Service Status**: 🟡 `Feature-Complete (Dev)`
 - **Critical Path**: Order confirmations and shipping notifications
 - **Performance Target**: <5 seconds first delivery, 95% delivery rate
 - **Channel Support**: Email, SMS, Push, Telegram, and in-app notifications

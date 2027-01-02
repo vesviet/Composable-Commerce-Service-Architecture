@@ -1,17 +1,17 @@
 # Microservices Agent Skills Index
 
-> **Last Updated**: 2026-11-23 (synchronized with `microservices-agent-skills` `v5.10.0` & workspace `.agent/`)  
-> **Global Engineering Pack**: [`microservices-agent-skills/`](../microservices-agent-skills/) (`v5.10.0`)  
+> **Last Updated**: 2027-01-02 (synchronized with `microservices-agent-skills` `v6.3.3` & workspace `.agent/`)  
+> **Global Engineering Pack**: [`microservices-agent-skills/`](../microservices-agent-skills/) (`v6.3.3`)  
 > **Workspace Microservices Skills**: [`.agent/`](../.agent/)
 
-This workspace uses a two-layer agent skill setup: the portable **Global Engineering Pack** (`microservices-agent-skills v5.10.0`) paired with the **Workspace Microservices Skills** (`.agent/`) for day-to-day Go/Kratos/Dapr/GitOps development.
+This workspace uses a two-layer agent skill setup: the portable **Global Engineering Pack** (`microservices-agent-skills v6.3.3`) paired with the **Workspace Microservices Skills** (`.agent/`) for day-to-day Go/Kratos/Dapr/GitOps development.
 
 ---
 
-## Layer 1: Global Engineering Pack (`microservices-agent-skills` `v5.10.0`)
+## Layer 1: Global Engineering Pack (`microservices-agent-skills` `v6.3.3`)
 
 - **Pack Root**: [`microservices-agent-skills/`](../microservices-agent-skills/) ([`INDEX.md`](../microservices-agent-skills/INDEX.md))
-- **Catalog Scale**: `39` roles · `184` skills (`170` core + `14` overlay) · `25` workflows · `63` contracts · `17` packs · `21` overlays
+- **Catalog Scale**: `40` roles · `200` skills (`186` core + `14` overlay) · `29` workflows · `63` contracts
 - **Microservices Pack & Overlays**:
   - Team Pack: [`packs/ecommerce-team/manifest.yaml`](../microservices-agent-skills/packs/ecommerce-team/manifest.yaml)
   - Go Stack Overlay: [`overlays/go-microservices/README.md`](../microservices-agent-skills/overlays/go-microservices/README.md) ([`go-conventions.md`](../microservices-agent-skills/overlays/go-microservices/rules/go-conventions.md))
@@ -21,7 +21,7 @@ This workspace uses a two-layer agent skill setup: the portable **Global Enginee
 
 ## Layer 2: Workspace Microservices Skills (`.agent/`)
 
-- **Skills**: `23` (Go 1.27.4 / Kratos v2.9.2 / `common v1.39.0` / Dapr / GitOps)
+- **Skills**: `23` (Go 1.27.4 / Kratos v2.9.2 / `common v1.40.0` baseline / Dapr / GitOps)
 - **Workflows**: `7` executable workflow docs ([`.agent/workflows/`](../.agent/workflows/))
 - **Rule Pack**: [`.agent/rules/microservices.md`](../.agent/rules/microservices.md)
 - **Environment Helper**: [`.agent/config/environment.sh`](../.agent/config/environment.sh)

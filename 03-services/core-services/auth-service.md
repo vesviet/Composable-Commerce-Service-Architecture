@@ -1,14 +1,13 @@
 # 🔐 Auth Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8000/9000
 
 **Service Name**: Auth Service  
-**Version**: v1.4.1  
-**Review Status**: ✅ Reviewed (Feb 2026 — 0 P0, 3 P1 fixed, 5 P2 tracked)  
-**Production Ready**: 85%  
+**Version**: v1.5.0 (+3)  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
 
 ---
 

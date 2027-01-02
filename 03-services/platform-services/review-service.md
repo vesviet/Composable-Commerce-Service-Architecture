@@ -1,14 +1,13 @@
 # ⭐ Review Service - Product Reviews & Moderation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8016/9016
 
 **Service Name**: Review Service
-**Version**: v1.4.1
-**Review Status**: ✅ Production Ready (Outbox + Idempotency + DLQ)  
-**Production Ready**: 98%  
+**Version**: v1.5.0 (+2)
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 **Common Package**: v1.39.0  
 
 ---
@@ -552,7 +551,7 @@ reviews:
 
 ---
 
-- **Service Status**: Production Ready (98%)
+- **Service Status**: 🟡 `Feature-Complete (Dev)`
 - **Critical Path**: Review submission and product rating display
 - **Performance Target**: <200ms review submission, <50ms rating queries
 - **Review Volume**: Support 10,000+ reviews/month with moderation

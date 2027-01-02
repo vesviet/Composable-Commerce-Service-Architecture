@@ -1,7 +1,7 @@
 # Checkout Process Flow
 
-**Last Updated**: 2026-01-29
-**Status**: Updated for Service Split
+**Last Updated**: 2027-01-02
+**Status**: Updated for Wave 1 COD SLA, Timeout & Cart Merge Contracts
 **Domain**: Commerce
 **Services**: Checkout Service (Primary), Order Service (Integration), Payment Service
 **Navigation**: [← Commerce Domain](../README.md) | [← Business Domains](../../README.md) | [Checkout Service →](../../03-services/core-services/checkout-service.md)
@@ -27,17 +27,15 @@ The `ConfirmCheckout` function in the checkout service orchestrates a critical, 
 
 3.  **Inventory Reservation Extension**: It extends the TTL (Time-To-Live) of any existing inventory reservations to ensure stock is held while payment is processed.
 
-4.  **Final Totals Calculation**: It calls the `calculateTotals` function to get the final, authoritative amount, which includes subtotal, discounts, shipping, and taxes.
+4.  **Final Totals Calculation**: It calls the `calculateTotals` function to get the final, authoritative amount, which includes pre-tax subtotal, discounts, shipping, and taxes. Checkout passes **pre-tax `TotalPriceExclTax`** to `promotion.ValidatePromotions` (not tax-inclusive `FinalPrice`). `pricing` Discount CRUD is retired (`410 Gone`); `promotion` owns discounts with non-stackable best-discount selection and a hard `80%` max total discount cap.
 
-5.  **Payment Authorization**: It initiates a payment **authorization** (a hold on the funds) by calling the `payment` service. This does not capture the money yet.
+5.  **Order Creation via Order Service**: `CreateOrderStep` calls the order service to create the `Order` record. Online `pending_payment` orders are subject to a **`35-minute`** saga payment timeout (`defaultSagaPaymentTimeout = 35 * time.Minute` in `order/internal/worker/cron/saga_timeout_worker.go`), not `5 minutes`.
 
-6.  **Order Creation via Order Service**: If payment authorization is successful, it calls the order service to create the `Order` record. This step involves cross-service communication and is critical as it persists the order record.
+6.  **Payment Processing (`PaymentAuthStep`)**:
+    - **Online Payment**: Authorizes/captures payment via the `payment` service.
+    - **Cash on Delivery (COD)**: Calls `ProcessPayment` (`payment_provider="cod"`, `payment_method="cod"`) to create a **`pending`** row in `payment_db`. COD orders stay `pending` through confirm/process/ship, are **exempt from the 35-minute timeout**, **auto-confirm after 24 hours**, and flip to `captured` only on delivery settlement (`ConfirmCODCollection`).
 
-7.  **Payment Capture**: After the order is successfully created by the order service, the checkout service proceeds to **capture** the previously authorized funds. This is the step where money is actually transferred.
-
-8.  **Capture Failure Handling (Compensation)**: If payment capture fails, the checkout service attempts a manual rollback:
-    - It calls a `rollbackPaymentAndReservations` function to void the payment authorization.
-    - It communicates with the order service to update the newly created order's status to `cancelled`.
+7.  **Payment Capture & Compensation**: After online payment authorization and order creation succeed, the checkout service captures the authorized funds. If capture fails, it rolls back the authorization and cancels the order (compensation).
 
 9.  **Cart & Session Cleanup**: After a successful checkout, the `CartSession` is marked as inactive and the `CheckoutSession` is deleted. This cleanup is designed to be resilient, with retries and alerts if it fails, ensuring it doesn't block the confirmation response to the user.
 
@@ -78,14 +76,24 @@ The `ConfirmCheckout` function in the checkout service orchestrates a critical, 
 
 ### 14. Payment Processing Flow
 
-- **File**: `payment.go`
+- **File**: `confirm_step_payment.go`
 - **Logic**:
-  1. **Cash on Delivery (COD)**: Skips payment authorization
-  2. **Online Payment**: 
-     - Authorizes payment (holds funds)
-     - Creates order if authorization succeeds
-     - Captures payment after order creation
+  1. **Cash on Delivery (COD)**:
+     - Calls `ProcessPayment` (`payment_provider="cod"`, `payment_method="cod"`) to persist a `pending` row in `payment_db`
+     - Remains `pending` through `confirmed`, `processing`, and `shipped`
+     - Auto-confirms after **`24 hours`** (exempt from the `35-minute` online `pending_payment` saga timeout)
+     - Transitions to `captured` only on delivery settlement (`ConfirmCODCollection`)
+  2. **Online Payment**:
+     - Authorizes and captures payment (with `35-minute` `pending_payment` saga timeout)
      - Handles capture failures with compensation
+
+### 15. Guest-to-Login Cart Merge & TTL
+
+- **File**: `checkout/internal/biz/cart/merge.go`
+- **Logic**:
+  1. Guest carts retain a **`30-day` TTL** (`CartExpirationGuest = 30 * 24 * time.Hour`)
+  2. On login merge (`MergeStrategyMerge`), overlapping items use **`MAX(guest_qty, user_qty)`** per `(ProductID, WarehouseID)`
+  3. Applied promo/coupon codes are deduplicated and preserved across merge
 
 ### 15. Checkout Validation Flow
 
@@ -285,13 +293,7 @@ flowchart TD
     M --> P[End - Compensated]
 ```
 
-Based on the `AI-OPTIMIZED CODE REVIEW GUIDE`.
+### Atomicity & Resilience Note
 
-### P0 - Atomicity & Resilience: Migrate to Checkout Saga (CRITICAL)
-
-- **Description**: The `Authorize -> Create Order -> Capture` sequence is currently a manual distributed transaction. If `CapturePayment` fails, the order is immediately cancelled and the payment authorization is voided. However, rollback errors are ignored. If voiding the authorization fails, the customer's funds are held indefinitely. Additionally, immediate cancellation on capture failure is a bad business practice and can result in lost sales if the failure was a transient gateway timeout.
-- **Recommendation [P0 FIX]**: 
-  1. Replace the manual sequence with a **Message-Driven Saga Orchestration** pattern.
-  2. If `CapturePayment` fails, DO NOT cancel the order. Update the status to `Payment_Pending_Review` or `Capture_Failed`.
-  3. The Orchestrator must publish a `checkout.failed` event so downstream services (like Loyalty Service) can compensate (refund points).
-  4. Any failure in the compensation/rollback steps MUST be routed to a Dead-Letter Queue (DLQ) with a P0 alert for manual CS intervention.
+- **Current Implementation**: `CreateOrderStep` runs before `PaymentAuthStep` via the in-memory `confirm_runner.go` Saga runner. Online `pending_payment` orders use a **`35-minute`** timeout (`saga_timeout_worker.go`), while COD orders create a `pending` row in `payment_db` and auto-confirm after `24h`.
+- **Follow-up Hardening**: Persist Saga state in PostgreSQL, defer promo consumption until payment authorization succeeds (or add compensating rollback), emit `checkout.failed` for downstream compensation (e.g., Loyalty), and route failed compensations to a DLQ.

@@ -1,14 +1,13 @@
 # ⚙️ Common Operations Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8018/9018
 
 **Service Name**: Common Operations Service
-**Version**: v1.3.1
-**Review Status**: 🔄 Active
-**Production Ready**: ✅ Active
+**Version**: v1.4.0 (+1)
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 ## Overview
 

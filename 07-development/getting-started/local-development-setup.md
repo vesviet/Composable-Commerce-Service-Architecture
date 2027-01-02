@@ -348,23 +348,29 @@ go run cmd/migrate/main.go down
 
 ## ☸️ Local Kubernetes Stack (`docker-desktop`)
 
-The workspace provides a self-contained Core E2E stack under `local-k8s/` targeting Docker Desktop Kubernetes (`--context docker-desktop`), strictly isolated from `homelab-k3s`, `k3d-microservices`, and production `gitops/` manifests. It deploys lightweight PostgreSQL 16, PgBouncer, a 3-tier Redis 7 (`redis-cache`, `redis-state`, `redis-pubsub`, DB `0` only, ACL per service, `NetworkPolicy`), Consul, Dapr, 9 core services (`auth`, `user`, `customer`, `catalog`, `pricing`, `warehouse`, `gateway`, `frontend`, `admin`) and 3 outbox workers (`auth-worker`, `catalog-worker`, `pricing-worker`). See `docs/01-architecture/data-architecture.md` for the Redis topology and key prefix rules.
+The workspace provides a self-contained **Slice 3** stack under `local-k8s/` targeting Docker Desktop Kubernetes (`--context docker-desktop`), strictly isolated from `homelab-k3s`, `k3d-microservices`, and `gitops/` manifests. It deploys PostgreSQL 16 (12 service DBs), PgBouncer (`default_pool_size=8`, `min_pool_size=2`, `max_db_connections=120`), 3-tier Redis 7.4.1 (`redis-cache`, `redis-state`, `redis-pubsub`, DB `0` only, ACL per service), Consul, **3× HA Dapr scheduler** (all 5 `dapr-system` workloads bounded), **`metrics-server`**, **14 apps** (`user`, `auth`, `customer`, `catalog`, `pricing`, `warehouse`, `promotion`, `shipping`, `payment`, `order`, `checkout`, `gateway`, `frontend`, `admin`), and **11 workers** (`auth`, `catalog`, `checkout`, `customer`, `order`, `payment`, `pricing`, `promotion`, `shipping`, `user`, `warehouse`). Memory limits are right-sized to **`13,140 Mi` (`82.7%` of `15,894 Mi`)**. See `docs/01-architecture/data-architecture.md` for the Redis topology and key prefix rules.
 
 ```bash
-# 1. Build all 9 local images (from workspace root if optional local-k8s overlay is present)
+# 1. Generate local secrets from .env.local.example (no static creds committed)
+bash ./local-k8s/scripts/generate-secrets.sh
+
+# 2. Build all 14 local images
 bash ./local-k8s/scripts/build-images.sh
 
-# 2. Deploy infrastructure, run Goose migrations, and start all services
+# 3. Deploy infrastructure, run Goose migrations, and start all services
 bash ./local-k8s/scripts/up.sh
 
-# 3. Inspect pod/node status; verify Redis tiers (NOAUTH, DB 0 only, negative ACL) and Dapr DLQ
-bash ./local-k8s/scripts/status.sh
-bash ./local-k8s/scripts/verify.sh
+# 4. Sync gateway-configmap.yaml from gateway/configs/gateway.yaml when routes change
+bash ./local-k8s/scripts/sync-gateway-configmap.sh
 
-# 4. Run idempotent end-to-end seed, Gateway write/read, async outbox and Redis audit
+# 5. Inspect pod/node status; verify health, Redis tiers, and Dapr DLQ (--read-only skips mutating probes)
+bash ./local-k8s/scripts/status.sh
+bash ./local-k8s/scripts/verify.sh --read-only
+
+# 6. Run idempotent end-to-end seed, Gateway write/read, async outbox and Redis audit
 bash ./local-k8s/scripts/e2e-seed-test.sh
 
-# 5. Tear down local namespaces cleanly
+# 7. Tear down local namespaces cleanly
 bash ./local-k8s/scripts/down.sh
 ```
 
@@ -404,6 +410,6 @@ bash ./local-k8s/scripts/down.sh
 
 ---
 
-**Last Updated**: 2026-12-02  
+**Last Updated**: 2027-01-02  
 **Review Cycle**: Monthly or when tools change  
 **Maintained By**: Platform Engineering Team

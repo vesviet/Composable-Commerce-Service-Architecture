@@ -1,13 +1,13 @@
 # Analytics Service
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8019/9019
 
-**Version**: v1.3.1
+**Version**: v1.5.0 (+3)
 **Service Type**: Operational
-**Status**: Active - Production Ready
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 > **Canonical Doc**: Platform service reference (duplicate operational summary removed).
 

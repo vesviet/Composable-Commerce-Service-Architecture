@@ -1,14 +1,13 @@
 # 📦 Catalog Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-12-02  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8015/9015
 
 **Service Name**: Catalog Service  
-**Version**: v1.6.0  
-**Review Status**: ✅ COMPLETED - Production Ready  
-**Production Ready**: 100%  
+**Version**: v1.6.1  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
 **Code Review Date**: 2026-03-05  
 
 ---

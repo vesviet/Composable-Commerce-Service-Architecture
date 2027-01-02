@@ -1,7 +1,7 @@
 # ADR-018: Local Development Environment
 
-**Date:** 2026-02-03  
-**Status:** Accepted  
+**Date:** 2026-02-03 (Updated: 2027-01-02)  
+**Status:** Accepted (Supersedes Docker Compose + Tilt baseline)  
 **Deciders:** Development Team, Platform Team, DevOps Team
 
 ## Context
@@ -22,40 +22,33 @@ We evaluated several local development approaches:
 
 ## Decision
 
-We will use **Docker Compose for infrastructure** with **Tilt for hot reload and orchestration**.
+We use a self-contained **Docker Desktop Kubernetes (`local-k8s/`)** deployment for local development of the **Slice 3** stack (replacing the earlier Docker Compose + Tilt workflow), strictly isolated from `gitops/`, `homelab-k3s`, and `k3d-microservices`.
 
 ### Development Architecture:
-1. **Docker Compose**: Infrastructure services (databases, Redis, etc.)
-2. **Tilt**: Hot reload and service orchestration
-3. **Local Go Execution**: Services run locally for fast iteration
-4. **Shared Infrastructure**: Common databases and message brokers
-5. **Development Tools**: Integrated debugging and profiling
+1. **Docker Desktop Kubernetes (`--context docker-desktop`)**: Local cluster with **`14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler + metrics-server`**, memory limits right-sized to **`13,140 Mi` (`82.7%` of `15,894 Mi`)**.
+2. **Database & Pooling**: PostgreSQL 16 (12 service DBs) + PgBouncer (`default_pool_size=8`, `min_pool_size=2`, `max_db_connections=120`).
+3. **3-Tier Redis 7.4.1**: `redis-cache`, `redis-state`, `redis-pubsub` (DB `0` only, per-service ACLs).
+4. **Service Discovery & PubSub**: Consul dev agent + Dapr control plane (**3× HA scheduler**, bounded CPU/memory limits).
+5. **Local Scripts**: `up.sh`, `down.sh`, `status.sh`, `verify.sh --read-only`, `sync-gateway-configmap.sh`, `generate-secrets.sh`, `e2e-seed-test.sh`, and `port-forward.sh`.
+6. **Version Control**: `local-k8s/` uses local `git init` (uncommitted); static credentials are externalized via `.env.local.example` and `generate-secrets.sh`.
 
 ### Infrastructure Components:
-```yaml
-# docker-compose.yml services
-- consul: Service discovery
-- postgres: Shared database
-- redis: Caching and pub/sub
-- elasticsearch: Search service
-- jaeger: Distributed tracing
-- prometheus: Metrics collection
+```text
+infrastructure & dapr-system namespaces:
+- postgresql (PostgreSQL 16, 12 service DBs, hostpath PVC)
+- pgbouncer (connection pooling: default=8, min=2, max_db=120)
+- redis-cache / redis-state / redis-pubsub (Redis 7.4.1, DB 0 + ACLs)
+- consul-agent (service discovery :8500)
+- dapr-system (3× HA dapr-scheduler-server, bounded limits)
+- metrics-server (--kubelet-insecure-tls)
 ```
 
-### Tilt Configuration:
-- **Hot Reload**: Automatic rebuild on code changes
-- **Service Dependencies**: Proper startup ordering
-- **Resource Management**: Efficient resource usage
-- **Live Updates**: Fast iteration without full rebuilds
-- **Port Forwarding**: Easy access to services
-
-### Development Workflow:
-1. **Setup**: Clone repository, run `tilt up`
-2. **Infrastructure**: Docker Compose starts shared services
-3. **Development**: Tilt watches for code changes
-4. **Hot Reload**: Services rebuild and restart on changes
-5. **Debugging**: Integrated debugging with IDE support
-6. **Testing**: Run tests against local environment
+### Local Workflow:
+1. Generate local secrets via `bash local-k8s/scripts/generate-secrets.sh`
+2. Build local images via `bash local-k8s/scripts/build-images.sh`
+3. Start infra, run migrations, and deploy Slice 3 via `bash local-k8s/scripts/up.sh`
+4. Keep gateway routes synced from `gateway/configs/gateway.yaml` via `bash local-k8s/scripts/sync-gateway-configmap.sh`
+5. Verify health with `bash local-k8s/scripts/verify.sh --read-only` (or full mutating mode + `e2e-seed-test.sh`)
 
 ### Developer Experience:
 - **Fast Startup**: Services start in seconds, not minutes

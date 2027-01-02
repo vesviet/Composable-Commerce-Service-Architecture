@@ -1,13 +1,13 @@
 # Admin Service
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 3001
 
-**Version**: v1.0.0  
+**Version**: v1.0.0 (+10)  
 **Service Type**: Platform  
-**Status**: ✅ **COMPLETED** - Production Ready
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 ## Overview
 

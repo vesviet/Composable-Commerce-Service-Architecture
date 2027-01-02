@@ -1,14 +1,13 @@
 # 🌐 Gateway Service - Complete Documentation
 
 > **Owner**: Platform Team
-> **Last Updated**: 2026-11-23
+> **Last Updated**: 2027-01-02
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)
-> **Ports**: HTTP `80` | gRPC `81`
+> **Ports**: HTTP `80` (HTTP-only; `0` SQL tables)
 
 **Service Name**: Gateway Service
-**Version**: v1.2.1
-**Review Status**: ✅ Reviewed
-**Production Ready**: 100%
+**Version**: v1.4.0
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 ---
 
@@ -495,7 +494,7 @@ docker build -t gateway-service .
 
 ---
 
-**Service Status**: 🟢 Production Ready
+**Service Status**: 🟡 `Feature-Complete (Dev)`
 **Last Code Review**: 2026-12-02
 **Critical Issues (P0)**: 0
 **High Issues (P1)**: 0

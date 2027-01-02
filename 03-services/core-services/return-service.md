@@ -1,14 +1,13 @@
 # 🔄 Return Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8013/9013
 
 **Service Name**: Return Service  
-**Version**: v1.2.1  
-**Review Status**: ✅ Production Ready  
-**Production Ready**: 100% (All critical issues resolved, dependencies updated)  
+**Version**: v1.3.0 (+1)  
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)  
 
 ---
 

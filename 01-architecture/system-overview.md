@@ -1,19 +1,19 @@
 # 🏗️ System Architecture Overview
 
-**Last Updated**: 2026-11-25  
-**Platform Status**: Production-Ready (23/23 Services Deployed)  
+**Last Updated**: 2027-01-02  
+**Platform Status**: `Feature-Complete (Dev)` (23 services; active `dev` scope only, no staging env yet, no QSA/security audit)  
 **Audience**: Business Stakeholders & Technical Teams
 
 ---
 
 ## 📋 Executive Summary
 
-Our e-commerce platform is built on a modern **microservices architecture** with **23 deployable services** (21 Go backends + 2 frontends) that deliver a comprehensive online shopping experience for the **Vietnam market**. All services are **production-ready** and deployed via GitOps (ArgoCD + Kustomize).
+Our e-commerce platform is built on a modern **microservices architecture** with **23 deployable services** (21 Go backends + 2 frontends) that deliver a comprehensive online shopping experience for the **Vietnam market**. All services are at **`Feature-Complete (Dev)`** maturity (see [SERVICE_INDEX.md](../SERVICE_INDEX.md)) and use GitOps manifests (ArgoCD + Kustomize) alongside the local Docker Desktop `local-k8s` stack.
 
 ### Key Business Benefits
 - ✅ **Scalable**: Each service scales independently (e.g., 10× Order during flash sales, 1× Analytics)
 - ✅ **Reliable**: Service isolation — if Review crashes, customers still shop and pay
-- ✅ **Event-Driven**: Transactional outbox guarantees zero data loss across 18 Go services
+- ✅ **Event-Driven**: Transactional outbox SQL tables implemented across 17/21 Go services
 - ✅ **VN-First**: Native VNPay, MoMo integration; GHN & Grab shipping carriers
 - ✅ **Zero License Fees**: Full source ownership, no vendor lock-in
 
@@ -140,7 +140,7 @@ graph TB
 |---------|------|------------------|--------------|
 | **Analytics** | :8019 | Business intelligence | Event-based metrics, revenue, cohort analysis |
 | **Notification** | :8009 | Multi-channel notifications | Email, SMS, push; template engine |
-| **Gateway** | :80 | API gateway | Auth middleware, rate limiting, routing, CORS (gRPC :81) |
+| **Gateway** | :80 | API gateway | HTTP-only (`0` SQL tables); auth middleware, HMAC header signing, rate limiting, routing, CORS |
 | **Common-Operations** | :8018 | Task orchestration | Shared operational tasks, RBAC-guarded admin ops, health checks |
 
 ### 🌐 Frontends (2 Services)
@@ -215,10 +215,10 @@ sequenceDiagram
 | **Search** | Elasticsearch 8.11+ |
 | **Messaging** | Dapr PubSub (Redis Streams) + Transactional Outbox |
 | **API** | gRPC (internal) + REST via gRPC-Gateway (external) |
-| **Deploy** | Docker · Kubernetes (k3d) · ArgoCD (GitOps) |
+| **Deploy** | Docker · Kubernetes (`local-k8s` on `docker-desktop`: 14 apps + 11 workers + 5 infra + 3× HA Dapr scheduler) · ArgoCD (GitOps) |
 | **Observability** | Prometheus · Grafana · OpenTelemetry (OTLP / Jaeger) |
 | **Service Discovery** | Consul |
-| **Shared Library** | `common` v1.39.0 — outbox, idempotency, health, config, gRPC factories |
+| **Shared Library** | `common` v1.41.0 (`middleware/gateway_signature.go`, S3 `UploadPresigner`, single-canary circuit breaker `MaxRequests: 1`, outbox, idempotency, health, config, gRPC factories) |
 
 ### Architecture Layers
 
@@ -245,9 +245,9 @@ sequenceDiagram
 
 | Pattern | Purpose | Services Using |
 |---------|---------|---------------|
-| **Transactional Outbox** | Reliable event publishing (DB + event in single TX) | 18/21 Go services (all except Gateway, Analytics, Search) |
-| **Event Idempotency** | Deduplicate events with `event_idempotency` table | 18/21 Go services (all except Auth, User, Location) |
-| **Dead Letter Queue** | Failed events → DLQ for manual review | 17/21 Go services (all except Auth, User, Location, Common Ops) |
+| **Transactional Outbox** | Reliable event publishing (DB + event in single TX) | 17/21 Go services (SQL table; excludes Gateway, Analytics, Search, Common Ops) |
+| **Event Idempotency** | Deduplicate events with `event_idempotency` / `processed_events` table | 10/21 Go services (SQL table) |
+| **Dead Letter Queue** | Failed events → DLQ for manual review | 3/21 SQL DLQ tables (`analytics`, `review`, `notification`) + 2 `failed_events` (`order`, `search`) |
 | **Circuit Breaker** | Prevent cascade failures | Analytics (PG writes), Gateway |
 | **Saga / Compensation** | Distributed transactions with rollback | Checkout → Order → Payment → Warehouse |
 | **CQRS** | Separate read/write paths | Search (read-optimized Elasticsearch) |
@@ -283,7 +283,7 @@ sequenceDiagram
 
 - **GitOps**: Kustomize-based with ArgoCD auto-sync
 - **Strategy**: Rolling updates per service, zero-downtime
-- **Environments**: Local (k3d) → Staging → Production
+- **Environments**: Local (`local-k8s` on `docker-desktop`) → Dev (`gitops` dev overlays; no staging env yet) → Production (pending staging & security gates)
 - **CI/CD**: GitLab CI → Docker build → ArgoCD deploy
 - **Each service**: server + worker + migrate binaries
 
@@ -310,5 +310,5 @@ sequenceDiagram
 ---
 
 **Document Status**: ✅ Current  
-**Last Updated**: 2026-11-25  
+**Last Updated**: 2027-01-02  
 **Maintained By**: Platform Architecture Team

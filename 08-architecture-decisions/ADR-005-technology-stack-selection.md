@@ -1,6 +1,6 @@
 # ADR-005: Technology Stack Selection (Go + go-kratos)
 
-**Date:** 2026-02-03  
+**Date:** 2026-02-03 (Updated: 2027-01-02)  
 **Status:** Accepted  
 **Deciders:** Architecture Team, CTO, Development Leads
 
@@ -21,15 +21,15 @@ We evaluated multiple language/framework combinations:
 
 ## Decision
 
-We will use **Go 1.25.3 + go-kratos v2** as the primary technology stack for all microservices.
+We will use **Go 1.27.4 + go-kratos v2.9.2** as the primary technology stack for all microservices.
 
 ### Key Components:
-1. **Go 1.25.3**: Core language with latest features and performance improvements
-2. **go-kratos v2**: Microservices framework with built-in patterns
-3. **gRPC + REST**: Dual API support via go-kratos
+1. **Go 1.27.4**: Core language with latest features and performance improvements
+2. **go-kratos v2.9.2**: Microservices framework with built-in patterns
+3. **gRPC + REST**: Dual API support via go-kratos (HTTP-only for `gateway`)
 4. **Wire**: Dependency injection for clean architecture
-5. **GORM**: ORM for database operations
-6. **Gin**: HTTP framework for REST endpoints
+5. **GORM**: ORM for database operations (with `go-redis/v9` for Redis)
+6. **Legacy Gin**: Removed across all 21 Go services (`0` legacy Gin)
 
 ### Technology Selection Criteria:
 - **Performance**: Go's goroutines and channels for high concurrency
@@ -79,8 +79,8 @@ We will use **Go 1.25.3 + go-kratos v2** as the primary technology stack for all
 
 ## Implementation Guidelines
 
-- All services must use Go 1.25.3 (specified in go.mod)
-- Use go-kratos v2 for microservices patterns (gRPC + HTTP)
+- All services must use Go 1.27.4 (specified in go.mod)
+- Use go-kratos v2.9.2 for microservices patterns (gRPC + HTTP)
 - Follow Go project layout standards
 - Implement proper error handling with structured logging
 - Use dependency injection (Wire) for testability

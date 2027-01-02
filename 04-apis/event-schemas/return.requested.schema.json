@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://example.com/schemas/return.requested.v1.json",
+  "$id": "https://example.com/schemas/orders.return.requested.v1.json",
   "title": "Return Requested Event",
-  "description": "Emitted when a customer requests a product return",
+  "description": "Emitted on topic orders.return.requested when a customer requests a product return",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,8 +20,8 @@
     },
     "event_type": {
       "type": "string",
-      "const": "return.requested",
-      "description": "Event type identifier"
+      "const": "orders.return.requested",
+      "description": "Event type identifier (canonical 3-segment topic)"
     },
     "event_version": {
       "type": "string",
@@ -169,9 +169,9 @@
   "examples": [
     {
       "event_id": "550e8400-e29b-41d4-a716-446655440002",
-      "event_type": "return.requested",
+      "event_type": "orders.return.requested",
       "event_version": "1.0",
-      "timestamp": "2026-02-02T10:30:00Z",
+      "timestamp": "2027-01-02T10:30:00Z",
       "source": "return-service",
       "data": {
         "return_id": "return_123456",

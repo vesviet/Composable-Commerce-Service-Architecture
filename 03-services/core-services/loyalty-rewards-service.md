@@ -1,14 +1,13 @@
 # 🏅 Loyalty Rewards Service - Complete Documentation
 
 > **Owner**: Platform Team  
-> **Last Updated**: 2026-11-23  
+> **Last Updated**: 2027-01-02  
 > **Architecture**: [Clean Architecture](../../01-architecture/) | [Service Map](../../SERVICE_INDEX.md)  
 > **Ports**: 8014/9014
 
 **Service Name**: Loyalty Rewards Service
-**Version**: v1.3.1
-**Review Status**: ✅ **COMPLETED** - Production Ready
-**Production Ready**: 🟢 Production Ready
+**Version**: v1.4.0 (+1)
+**Maturity**: 🟡 `Feature-Complete (Dev)` — see [SERVICE_INDEX.md](../../SERVICE_INDEX.md)
 
 ## Overview
 

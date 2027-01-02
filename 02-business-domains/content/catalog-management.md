@@ -3,7 +3,7 @@
 **Purpose**: Product CRUD, category/brand management, event publishing, and data enrichment  
 **Domain**: Content Management  
 **Service**: Catalog Service  
-**Last Updated**: 2026-02-12  
+**Last Updated**: 2027-01-02  
 **Navigation**: [← Content Domain](../README.md) | [← Business Domains](../../README.md) | [Search & Discovery →](search-discovery.md)
 
 ---
@@ -125,8 +125,8 @@ Same transactional outbox pattern:
 1. Tx: Soft-delete product + INSERT outbox `product.deleted`
 2. Worker: cache invalidation + ES delete + publish event
 
-> [!CAUTION]
-> **Missing**: `DeleteBrand` and `DeleteCategory` do NOT check for referencing products. Deleting a brand/category still linked to products creates dangling references. **TODO**: Add FK usage check before deletion.
+> [!NOTE]
+> **Referential Integrity**: `DeleteCategory` enforces child-category and referencing-product FK checks before deletion (`catalog/internal/biz/category/category.go:492-520`). Ensure `DeleteBrand` maintains equivalent usage checks before removing referenced brands.
 
 ---
 
@@ -319,7 +319,7 @@ CheckProductVisibility(productID, customerContext):
 If any error occurs during rule fetch or evaluation, the system applies a dual-strategy based on product classification:
 
 - **General Products (Fail-Open)**: Product is **visible** by default. Rationale: Availability over restriction for standard commerce.
-- **Restricted Products (Fail-Closed) [P1 FIX]**: If the product category has an `is_strictly_restricted` flag (e.g., alcohol, prescription drugs), the product is **hidden** by default if the rule engine fails. This ensures legal compliance and prevents underage or unauthorized purchases during system outages.
+- **Restricted Products (Fail-Closed)**: If the product category has an `is_strictly_restricted` flag (e.g., alcohol, prescription drugs), the product is **hidden** by default if the rule engine fails. This ensures legal compliance and prevents underage or unauthorized purchases during system outages.
 
 ### 6.3 Integration with Search
 

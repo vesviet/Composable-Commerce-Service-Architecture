@@ -1,6 +1,6 @@
 # ADR-006: Service Discovery with Consul
 
-**Date:** 2026-02-03  
+**Date:** 2026-02-03 (Updated: 2027-01-02)  
 **Status:** Accepted  
 **Deciders:** Platform Team, SRE Team, Architecture Team
 
@@ -11,7 +11,7 @@ With 21+ microservices running in a distributed environment, we need:
 - Health checking capabilities
 - Load balancing across service instances
 - Configuration management
-- Multi-environment support (local, staging, production)
+- Multi-environment support (local `docker-desktop`, `dev`; no `staging` environment yet; `production` manifests pending gating)
 
 We evaluated several service discovery solutions:
 - **Consul**: Full-featured service mesh with health checking
@@ -46,7 +46,7 @@ We will use **HashiCorp Consul** for service discovery, health checking, and con
 ## Consequences
 
 ### Positive:
-- ✅ **Multi-Environment**: Works in Docker Compose, Kubernetes, bare metal
+- ✅ **Multi-Environment**: Works in Docker Desktop `local-k8s` (`consul-agent.infrastructure.svc.cluster.local:8500`), Kubernetes, and bare metal
 - ✅ **Health Monitoring**: Built-in health checks and automatic deregistration
 - ✅ **DNS Interface**: Simple service resolution via DNS
 - ✅ **Configuration**: Centralized config management with Consul KV
@@ -67,7 +67,7 @@ We will use **HashiCorp Consul** for service discovery, health checking, and con
 ## Alternatives Considered
 
 ### 1. Kubernetes Native Services
-- **Rejected**: Locks us into Kubernetes, doesn't work in Docker Compose
+- **Rejected**: Locks us into Kubernetes, doesn't work outside cluster DNS when running locally
 - **Pros**: Built-in, no additional infrastructure
 - **Cons**: K8s-specific, limited health checking, no configuration management
 

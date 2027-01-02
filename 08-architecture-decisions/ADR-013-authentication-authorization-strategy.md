@@ -1,7 +1,7 @@
 # ADR-013: Authentication & Authorization Strategy
 
-**Date:** 2026-02-03  
-**Status:** Accepted  
+**Date:** 2026-02-03 (Updated: 2027-01-02)  
+**Status:** Accepted (with Wave 1 HMAC trust boundary; mTLS + RS256 JWKS deferred to Wave 3)  
 **Deciders:** Security Team, Architecture Team, Development Team
 
 ## Context
@@ -28,7 +28,9 @@ We will use **JWT-based authentication via centralized Auth Service** with **OAu
 1. **Auth Service**: Centralized authentication and authorization
 2. **JWT Tokens**: Stateless authentication tokens
 3. **API Gateway**: Edge authentication and rate limiting
-4. **Service-to-Service**: mTLS + JWT for internal communication
+4. **Service-to-Service Trust Boundary**:
+   - **Current (Wave 1)**: Lightweight HMAC-SHA256 identity-header signing (`X-Gateway-Signature` + `X-Gateway-Timestamp`, `common/middleware/gateway_signature.go`, gated by `GATEWAY_HMAC_SECRET`) plus `gitops/apps/gateway/base/networkpolicy.yaml`.
+   - **Planned (Wave 3)**: Service-mesh **mTLS** and migration from symmetric **HS256** (`auth/internal/biz/token/token.go`) to asymmetric **RS256 JWKS** verification.
 5. **User Service**: User profile and role management
 6. **Session Management**: Refresh tokens and token revocation
 
@@ -38,7 +40,7 @@ Client → API Gateway → Auth Service → JWT Token → Protected Services
 ```
 
 ### Token Strategy:
-- **Access Tokens**: Short-lived JWT (15 minutes)
+- **Access Tokens**: Short-lived JWT (15 minutes; currently signed with **HS256**, RS256 JWKS migration deferred to Wave 3)
 - **Refresh Tokens**: Long-lived tokens for token renewal (7 days)
 - **Token Claims**: User ID, roles, permissions, expiration
 - **Token Storage**: HTTP-only cookies for web, secure storage for mobile

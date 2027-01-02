@@ -66,14 +66,82 @@
           "description": "Warehouse identifier (required for warehouse-specific pricing)"
         },
         "price": {
-          "type": "number",
-          "minimum": 0,
-          "description": "New price value"
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "description": "New price value serialized as a quoted decimal string (money.Money); numeric fallback accepted by catalog & search decoders"
         },
         "previous_price": {
-          "type": "number",
-          "minimum": 0,
-          "description": "Previous price value"
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "description": "Previous price value serialized as a quoted decimal string (money.Money); numeric fallback accepted by catalog & search decoders"
+        },
+        "old_price": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "description": "Optional alias emitted by pricing events as a quoted decimal string (money.Money)"
+        },
+        "new_price": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "description": "Optional alias emitted by pricing events as a quoted decimal string (money.Money)"
+        },
+        "sale_price": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "description": "Optional sale price as a quoted decimal string (money.Money)"
+        },
+        "special_price": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "description": "Optional special price as a quoted decimal string (money.Money)"
         },
         "currency": {
           "type": "string",
@@ -98,13 +166,13 @@
       "event_id": "550e8400-e29b-41d4-a716-446655440024",
       "event_type": "price.updated",
       "event_version": "1.0",
-      "timestamp": "2026-02-02T14:00:00Z",
+      "timestamp": "2027-01-02T14:00:00Z",
       "source": "pricing-service",
       "data": {
         "product_id": "prod_456",
         "sku": "WIDGET-BLUE-M",
-        "price": 799000,
-        "previous_price": 749500,
+        "price": "799000.00",
+        "previous_price": "749500.00",
         "currency": "VND",
         "price_type": "SKU"
       }
